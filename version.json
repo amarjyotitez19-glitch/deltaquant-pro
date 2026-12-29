@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "minApkVersion": "1.0.0",
+  "releasedAt": "2026-12-29",
+  "file": "app.html",
+  "changelog": [
+    "Direct Delta Exchange India v2 REST API with pure-JS HMAC-SHA256 signing & native Java HttpURLConnection exact-payload bridge",
+    "Non-lagging Quant Engine: Yang-Zhang Realized Volatility, Kaufman Efficiency Ratio (KER), CUSUM Impulse, IB/ORB, Liquidity Sweep, MSS, FVG, and -1/-2 Bar Candle-Structure SL",
+    "Deployable Strategies: Polaris 0DTE Quant (ITM1/ITM2 + ATM Fallback), Obsidian Futures Confluence, Aegis 0DTE Credit Spread (IST Windows), and Custom JSON Strategy",
+    "Live 0DTE Option Chain, Paper/Live Auto Toggle, Emergency Flatten Kill-Switch, Mobile IP Whitelist Helper, Wake-Lock Keep-Alive, OTA Updater & Transparent System Bars"
+  ]
+}

@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<!-- DELTAQUANT_APP_MARKER -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050810" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f0f4f8" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" href="./icon-512.png" />
+  <title>DeltaQuant Pro • Delta India Crypto Algo</title>
+  <style>
+    :root {
+      --bg: #eef3f8;
+      --mesh-1: rgba(16, 185, 129, 0.14);
+      --mesh-2: rgba(14, 165, 233, 0.14);
+      --mesh-3: rgba(59, 130, 246, 0.11);
+      --header-scrolled: rgba(238, 243, 248, 0.90);
+      --glass: rgba(255, 255, 255, 0.84);
+      --glass-strong: rgba(255, 255, 255, 0.94);
+      --card: rgba(255, 255, 255, 0.95);
+      --card-hi: linear-gradient(180deg, rgba(16, 185, 129, 0.08), rgba(255, 255, 255, 0.97));
+      --subtle: rgba(15, 23, 42, 0.055);
+      --text: #09101d;
+      --text-2: #4f6078;
+      --border: rgba(15, 23, 42, 0.09);
+      --highlight: rgba(255, 255, 255, 0.96);
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.13);
+      --brand-grad: linear-gradient(135deg, #10b981 0%, #0ea5e9 56%, #2563eb 100%);
+      --bull: #16a34a;
+      --bull-soft: rgba(22, 163, 74, 0.14);
+      --bear: #dc2626;
+      --bear-soft: rgba(220, 38, 38, 0.14);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.15);
+      --toast-bg: rgba(9, 16, 29, 0.94);
+      --toast-fg: #ffffff;
+      --shadow-sm: 0 8px 20px -12px rgba(15, 23, 42, 0.14);
+      --radius-xl: 24px;
+      --radius-md: 14px;
+      --safe-top: var(--native-safe-top, env(safe-area-inset-top, 26px));
+      --safe-bottom: var(--native-safe-bottom, env(safe-area-inset-bottom, 16px));
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring-bounce: cubic-bezier(0.32, 1.32, 0.6, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #050810;
+      --mesh-1: rgba(16, 185, 129, 0.15);
+      --mesh-2: rgba(14, 165, 233, 0.15);
+      --mesh-3: rgba(99, 102, 241, 0.12);
+      --header-scrolled: rgba(7, 11, 20, 0.90);
+      --glass: rgba(14, 19, 31, 0.86);
+      --glass-strong: rgba(17, 23, 38, 0.94);
+      --card: rgba(16, 22, 35, 0.94);
+      --card-hi: linear-gradient(180deg, rgba(16, 185, 129, 0.12), rgba(16, 22, 35, 0.96));
+      --subtle: rgba(255, 255, 255, 0.065);
+      --text: #f8fafc;
+      --text-2: #94a3b8;
+      --border: rgba(255, 255, 255, 0.095);
+      --highlight: rgba(255, 255, 255, 0.10);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.17);
+      --bull: #22c55e;
+      --bull-soft: rgba(34, 197, 94, 0.16);
+      --bear: #f87171;
+      --bear-soft: rgba(248, 113, 113, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.17);
+      --toast-bg: rgba(15, 23, 42, 0.95);
+      --toast-fg: #f8fafc;
+      --shadow-sm: 0 12px 26px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%; width: 100%;
+      background-color: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 4%, var(--mesh-1), transparent 44%),
+        radial-gradient(circle at 88% 14%, var(--mesh-2), transparent 46%),
+        radial-gradient(circle at 50% 98%, var(--mesh-3), transparent 44%);
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    .top-loader {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 95;
+      opacity: 0; pointer-events: none; overflow: hidden; transition: opacity 0.18s ease;
+    }
+    .top-loader.active { opacity: 1; }
+    .top-loader::after {
+      content: ""; position: absolute; inset: 0; width: 45%;
+      background: var(--brand-grad); border-radius: 999px;
+      animation: loaderGlide 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes loaderGlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+
+    .svg-ic { width: 20px; height: 20px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .svg-ic.sm { width: 15px; height: 15px; }
+
+    .shell {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column;
+      height: 100%; width: 100%; max-width: 680px; margin: 0 auto;
+    }
+
+    header {
+      padding: calc(var(--safe-top) + 8px) 16px 10px;
+      position: relative; z-index: 30;
+    }
+    header::before {
+      content: ""; position: absolute; inset: 0;
+      background: var(--header-scrolled);
+      border-bottom: 1px solid var(--border);
+      opacity: 0; pointer-events: none; z-index: -1;
+      transition: opacity 0.2s ease;
+    }
+    header.scrolled::before { opacity: 1; }
+
+    .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
+
+    .app-emblem {
+      width: 39px; height: 39px; border-radius: 13px;
+      background: var(--brand-grad); display: grid; place-items: center;
+      box-shadow: 0 6px 16px -6px rgba(16, 185, 129, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+    .app-emblem span { color: #fff; font-size: 1.32rem; font-weight: 900; line-height: 1; }
+
+    .brand h1 {
+      font-size: 1.15rem; font-weight: 800; letter-spacing: -0.025em;
+      background: var(--brand-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+    .brand small { display: block; font-size: 0.69rem; color: var(--text-2); font-weight: 600; }
+
+    .hdr-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+
+    .pill {
+      height: 33px; padding: 0 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--glass-strong); color: var(--text);
+      font-size: 0.74rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px;
+      cursor: pointer; transition: transform 0.14s var(--spring-bounce);
+    }
+    .pill:active { transform: scale(0.92); }
+    .pill.paper { background: var(--warn-soft); color: var(--warn); border-color: rgba(245, 158, 11, 0.35); }
+    .pill.live { background: var(--bear-soft); color: var(--bear); border-color: rgba(248, 113, 113, 0.45); }
+    .pill.ota { background: var(--brand-grad); color: #fff; border: none; }
+
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
+    .live-dot.pulse { animation: dp 1.1s infinite; }
+    @keyframes dp { 0%, 100% { opacity: 0.35; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.25); } }
+
+    /* Scroller */
+    main {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: auto; touch-action: pan-y;
+      padding: 4px 16px calc(112px + var(--safe-bottom));
+      scroll-padding-bottom: calc(112px + var(--safe-bottom));
+    }
+    main::-webkit-scrollbar { display: none; }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--highlight);
+      border-radius: var(--radius-xl); padding: 16px; margin-bottom: 12px;
+      animation: cardEnter 0.22s var(--spring) both;
+    }
+    .card.hi { border-color: rgba(16, 185, 129, 0.32); background: var(--card-hi); }
+    .card.danger { border-color: rgba(248, 113, 113, 0.42); }
+    .card.no-anim { animation: none; }
+    @keyframes cardEnter { from { opacity: 0; transform: translate3d(0, 7px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .row-start { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+    .price-big { font-size: 1.62rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .sec-lbl { font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); margin: 12px 0 6px; }
+    .sub { font-size: 0.8rem; color: var(--text-2); line-height: 1.4; }
+
+    .badge {
+      padding: 3px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 800;
+      background: var(--accent-soft); color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.04em;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .badge.bull { background: var(--bull-soft); color: var(--bull); }
+    .badge.bear { background: var(--bear-soft); color: var(--bear); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .badge.grad { background: var(--brand-grad); color: #fff; }
+
+    /* Metric Grid */
+    .m-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .m-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .m-box {
+      background: var(--subtle); border-radius: var(--radius-md); padding: 10px 11px;
+      border: 1px solid var(--border);
+    }
+    .m-box label { display: block; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); }
+    .m-box .val { font-size: 1rem; font-weight: 800; margin-top: 3px; }
+    .m-box .hint { font-size: 0.68rem; color: var(--text-2); margin-top: 2px; }
+
+    /* Chart Canvas */
+    .chart-wrap {
+      margin-top: 10px; border-radius: 16px; overflow: hidden;
+      background: rgba(5, 8, 16, 0.55); border: 1px solid var(--border);
+      position: relative;
+    }
+    [data-theme="light"] .chart-wrap { background: rgba(15, 23, 42, 0.04); }
+    canvas.kline { display: block; width: 100%; height: 170px; }
+
+    /* Segmented Controls & Inputs */
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--subtle); padding: 3px; border-radius: 13px; gap: 3px; margin-top: 8px; }
+    .seg.two { grid-template-columns: repeat(2, 1fr); }
+    .seg.four { grid-template-columns: repeat(4, 1fr); }
+    .seg-b {
+      border: none; background: transparent; color: var(--text-2);
+      padding: 7px 4px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      transition: background 0.16s, color 0.16s;
+    }
+    .seg-b.active { background: var(--card); color: var(--text); box-shadow: 0 3px 9px rgba(0, 0, 0, 0.14); }
+
+    .field, select.field, textarea.field {
+      width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 13px;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--text);
+      font-family: inherit; font-size: 0.88rem; outline: none;
+    }
+    .field:focus { border-color: var(--accent); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .form-item label { display: block; font-size: 0.7rem; font-weight: 700; color: var(--text-2); }
+
+    /* Buttons */
+    .btn {
+      width: 100%; margin-top: 10px; border: none; border-radius: 14px; padding: 11px 14px;
+      font-size: 0.85rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.14s var(--spring-bounce);
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn.grad { background: var(--brand-grad); color: #fff; box-shadow: 0 6px 18px -6px rgba(16, 185, 129, 0.45); }
+    .btn.bull { background: var(--bull); color: #fff; }
+    .btn.bear { background: var(--bear); color: #fff; }
+    .btn.soft { background: var(--subtle); color: var(--text); border: 1px solid var(--border); }
+    .btn.sm { padding: 8px 10px; font-size: 0.76rem; margin-top: 0; border-radius: 11px; }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+
+    /* Option Chain Table */
+    .chain-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.75rem; }
+    .chain-table th {
+      text-align: center; padding: 7px 3px; color: var(--text-2);
+      font-size: 0.66rem; font-weight: 800; text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    .chain-table td { text-align: center; padding: 8px 3px; border-bottom: 1px solid var(--border); }
+    .chain-table tr.atm-row { background: var(--accent-soft); font-weight: 800; }
+    .strike-cell { font-weight: 800; background: var(--subtle); border-radius: 8px; }
+    .ce-tap { color: var(--bull); font-weight: 700; cursor: pointer; }
+    .pe-tap { color: var(--bear); font-weight: 700; cursor: pointer; }
+
+    /* Rows & Logs */
+    .list-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 11px; background: var(--subtle); border-radius: 12px; margin-top: 7px; font-size: 0.8rem;
+    }
+    .log-box {
+      max-height: 190px; overflow-y: auto; background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border); border-radius: 14px; padding: 10px;
+      font-size: 0.73rem; line-height: 1.48; margin-top: 8px;
+    }
+    [data-theme="light"] .log-box { background: rgba(15, 23, 42, 0.04); }
+    .log-line { margin-bottom: 5px; word-break: break-word; }
+
+    /* Switch */
+    .sw-wrap { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-size: 0.78rem; font-weight: 700; }
+    .sw-wrap input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+    /* Progress Bar */
+    .prog-track { width: 100%; height: 7px; background: var(--subtle); border-radius: 999px; overflow: hidden; margin-top: 10px; display: none; }
+    .prog-fill { height: 100%; width: 0%; background: var(--brand-grad); transition: width 0.2s; }
+
+    /* Floating Glass Bottom Dock (5 Tabs) */
+    nav.dock {
+      position: fixed;
+      bottom: calc(10px + var(--safe-bottom));
+      left: 50%; transform: translate3d(-50%, 0, 0);
+      width: calc(100% - 26px); max-width: 470px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--highlight);
+      border-radius: 30px; padding: 5px;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      z-index: 55; overflow: hidden;
+      transition: transform 0.24s var(--spring), opacity 0.2s ease;
+    }
+    body.ime-open nav.dock { transform: translate3d(-50%, 110px, 0); opacity: 0; pointer-events: none; }
+
+    .dock-slider {
+      position: absolute; top: 5px; bottom: 5px; left: 5px;
+      width: calc((100% - 10px) / 5); border-radius: 24px;
+      background: var(--accent-soft); border: 1px solid rgba(255, 255, 255, 0.16);
+      pointer-events: none; z-index: 0;
+      transform: translate3d(0%, 0, 0);
+      transition: transform 0.36s var(--spring-bounce);
+      will-change: transform;
+    }
+
+    .nav-b {
+      position: relative; z-index: 1; overflow: hidden;
+      border: none; background: transparent; color: var(--text-2);
+      padding: 8px 2px 7px; border-radius: 24px;
+      font-size: 0.65rem; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; transition: color 0.18s ease, transform 0.14s var(--spring-bounce);
+    }
+    .nav-b:active { transform: scale(0.9); }
+    .nav-b.active { color: var(--accent); }
+    .nav-ic { display: grid; place-items: center; width: 22px; height: 22px; transition: transform 0.22s var(--spring-bounce); }
+    .nav-b.active .nav-ic { transform: translateY(-1px) scale(1.06); }
+    .nav-b.pop .nav-ic { animation: navPop 0.32s var(--spring-bounce); }
+    @keyframes navPop { 0% { transform: scale(0.8); } 52% { transform: translateY(-3px) scale(1.2); } 100% { transform: translateY(-1px) scale(1.06); } }
+
+    .nav-ripple {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 72%);
+      opacity: 0.35; pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      animation: navRippleAnim 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    @keyframes navRippleAnim { 0% { transform: translate(-50%, -50%) scale(0); opacity: 0.4; } 100% { transform: translate(-50%, -50%) scale(2.7); opacity: 0; } }
+
+    .toast {
+      position: fixed; top: calc(var(--safe-top) + 10px); left: 50%;
+      transform: translate3d(-50%, -16px, 0);
+      background: var(--toast-bg); color: var(--toast-fg);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.24s var(--spring-bounce);
+      z-index: 90; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      max-width: calc(100vw - 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
+    .empty { text-align: center; color: var(--text-2); padding: 22px 10px; font-size: 0.84rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="top-loader" id="topLoader"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="shell">
+    <header id="appHeader">
+      <div class="hdr-top">
+        <div class="brand-wrap" id="brandBtn">
+          <div class="app-emblem"><span>Δ</span></div>
+          <div class="brand">
+            <h1>DeltaQuant Pro</h1>
+            <small id="subVer">v1.0.0 • Delta India</small>
+          </div>
+        </div>
+        <div class="hdr-actions">
+          <button class="pill ota" id="otaPill" style="display:none;">⬇ OTA</button>
+          <button class="pill paper" id="modeBadge"><span class="live-dot"></span><span>PAPER</span></button>
+          <button class="pill" id="themeBtn">◐</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainScroller">
+      <div id="mainView"></div>
+    </main>
+
+    <nav class="dock" id="navDock">
+      <div class="dock-slider" id="dockSlider"></div>
+      <button class="nav-b active" data-tab="desk"><span class="nav-ic" data-ic="desk"></span><span>Desk</span></button>
+      <button class="nav-b" data-tab="strategies"><span class="nav-ic" data-ic="algo"></span><span>Algos</span></button>
+      <button class="nav-b" data-tab="chain"><span class="nav-ic" data-ic="chain"></span><span>0DTE</span></button>
+      <button class="nav-b" data-tab="positions"><span class="nav-ic" data-ic="wallet"></span><span>Positions</span></button>
+      <button class="nav-b" data-tab="system"><span class="nav-ic" data-ic="gear"></span><span>System</span></button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      localStorage.removeItem("dq_ota_boot_guard");
+
+      const APP_VERSION = "1.0.0";
+      const BOOT_INFO = window.__DQ_BOOT__ || { apkVersion: APP_VERSION, defaultRepo: "__GITHUB_REPO__", source: "bundled", activeVersion: APP_VERSION };
+      const EFFECTIVE_VERSION = BOOT_INFO.activeVersion || APP_VERSION;
+
+      const SVG = {
+        desk: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 9-9"/><path d="M16 7h5v5"/></svg>`,
+        algo: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" fill-opacity="0.14"/></svg>`,
+        chain: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M12 4v16"/></svg>`,
+        wallet: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3" fill="currentColor" fill-opacity="0.10"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1.2" fill="currentColor"/></svg>`,
+        gear: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>`,
+        refresh: `<svg class="svg-ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>`
+      };
+
+      // =======================================================================
+      // PURE-JS RFC 2104 HMAC-SHA256 (Zero WebCrypto dependency — works on ALL Android WebViews!)
+      // =======================================================================
+      function sha256Bytes(msgBytes) {
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const len = msgBytes.length;
+        const bitLenHi = Math.floor((len * 8) / 0x100000000);
+        const bitLenLo = (len * 8) >>> 0;
+        const paddedLen = ((len + 9 + 63) & ~63);
+        const buf = new Uint8Array(paddedLen);
+        buf.set(msgBytes);
+        buf[len] = 0x80;
+        const dv = new DataView(buf.buffer);
+        dv.setUint32(paddedLen - 8, bitLenHi, false);
+        dv.setUint32(paddedLen - 4, bitLenLo, false);
+
+        const W = new Uint32Array(64);
+        const rotr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
+        for (let off = 0; off < paddedLen; off += 64) {
+          for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = (rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3)) >>> 0;
+            const s1 = (rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10)) >>> 0;
+            W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+          }
+          let [a, b, c, d, e, f, g, h] = H;
+          for (let i = 0; i < 64; i++) {
+            const S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+            const ch = ((e & f) ^ (~e & g)) >>> 0;
+            const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+            const S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+            const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+            const t2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + t1) >>> 0;
+            d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+          }
+          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+        const out = new Uint8Array(32);
+        const odv = new DataView(out.buffer);
+        for (let i = 0; i < 8; i++) odv.setUint32(i * 4, H[i], false);
+        return out;
+      }
+
+      function hmacSha256Hex(secretStr, msgStr) {
+        const enc = new TextEncoder();
+        let key = enc.encode(secretStr);
+        const msg = enc.encode(msgStr);
+        if (key.length > 64) key = sha256Bytes(key);
+        const kPad = new Uint8Array(64);
+        kPad.set(key);
+        const ipad = new Uint8Array(64 + msg.length);
+        const opad = new Uint8Array(64 + 32);
+        for (let i = 0; i < 64; i++) {
+          ipad[i] = kPad[i] ^ 0x36;
+          opad[i] = kPad[i] ^ 0x5c;
+        }
+        ipad.set(msg, 64);
+        opad.set(sha256Bytes(ipad), 64);
+        const digest = sha256Bytes(opad);
+        return Array.from(digest).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      // =======================================================================
+      // NATIVE EXACT-BODY ASYNC HTTP BRIDGE (Zero CORS, Exact HMAC Body Match)
+      // =======================================================================
+      const pendingHttp = new Map();
+      let httpSeq = 0;
+
+      window.__deltaHttpResolve = function (reqId, resObj) {
+        const entry = pendingHttp.get(reqId);
+        if (!entry) return;
+        pendingHttp.delete(reqId);
+        clearTimeout(entry.timer);
+        entry.resolve(resObj);
+      };
+
+      function hasNativeHttp() {
+        return Boolean(window.DeltaNative && typeof window.DeltaNative.httpRequestAsync === "function");
+      }
+
+      async function nativeHttpCall(method, url, headers = {}, bodyStr = "", timeoutMs = 10000) {
+        if (hasNativeHttp()) {
+          const reqId = "dq_" + (++httpSeq) + "_" + Date.now();
+          const res = await new Promise((resolve) => {
+            const timer = setTimeout(() => {
+              pendingHttp.delete(reqId);
+              resolve({ status: 0, body: "", error: "Native HTTP timeout" });
+            }, timeoutMs + 1200);
+            pendingHttp.set(reqId, { resolve, timer });
+            window.DeltaNative.httpRequestAsync(reqId, method, url, JSON.stringify(headers), bodyStr || "", timeoutMs);
+          });
+          if (res.error) throw new Error(res.error);
+          return { status: res.status, text: res.body || "" };
+        }
+
+        // Browser / preview fallback
+        const opts = { method, headers };
+        if (bodyStr && method !== "GET") opts.body = bodyStr;
+        const r = await window.fetch(url, opts);
+        return { status: r.status, text: await r.text() };
+      }
+
+      // =======================================================================
+      // DELTA EXCHANGE INDIA v2 API CLIENT
+      // =======================================================================
+      const ENDPOINTS = {
+        live: "https://api.india.delta.exchange",
+        testnet: "https://cdn-ind.testnet.deltaex.org"
+      };
+
+      function getConfig() {
+        try {
+          return JSON.parse(localStorage.getItem("dq_config") || "null") || {
+            env: "live",
+            execMode: "paper", // "paper" | "live"
+            apiKey: "",
+            apiSecret: "",
+            usdInr: 86.5,
+            maxDailyLossUsd: 50,
+            maxTradesPerDay: 6,
+            pollSec: 15,
+            keepScreenOn: false,
+            otaUrl: ""
+          };
+        } catch {
+          return { env: "live", execMode: "paper", apiKey: "", apiSecret: "", usdInr: 86.5, maxDailyLossUsd: 50, maxTradesPerDay: 6, pollSec: 15, keepScreenOn: false, otaUrl: "" };
+        }
+      }
+
+      let cfg = getConfig();
+      function saveCfg() { localStorage.setItem("dq_config", JSON.stringify(cfg)); }
+
+      function getDeltaBase() { return ENDPOINTS[cfg.env] || ENDPOINTS.live; }
+
+      async function deltaPublic(path, paramsObj = {}) {
+        const qs = Object.keys(paramsObj).length
+          ? "?" + Object.entries(paramsObj).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&")
+          : "";
+        const url = `${getDeltaBase()}${path}${qs}`;
+        const res = await nativeHttpCall("GET", url, { Accept: "application/json", "User-Agent": "DeltaQuantPro-Android/1.0" }, "", 9500);
+        let parsed = null;
+        try { parsed = JSON.parse(res.text); } catch { throw new Error(`HTTP ${res.status}: invalid JSON`); }
+        if (res.status < 200 || res.status >= 300 || parsed.success === false) {
+          throw new Error(parsed?.error?.code || parsed?.error?.message || `HTTP ${res.status}`);
+        }
+        return parsed.result;
+      }
+
+      async function deltaSigned(method, path, paramsObj = {}, bodyObj = null) {
+        if (!cfg.apiKey || !cfg.apiSecret) throw new Error("Add Delta India API Key & Secret in System tab");
+        const qs = Object.keys(paramsObj).length
+          ? "?" + Object.entries(paramsObj).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&")
+          : "";
+        const bodyStr = bodyObj !== null ? JSON.stringify(bodyObj) : "";
+        const ts = String(Math.floor(Date.now() / 1000));
+        const prehash = method + ts + path + qs + bodyStr;
+        const sig = hmacSha256Hex(cfg.apiSecret.trim(), prehash);
+
+        const headers = {
+          "api-key": cfg.apiKey.trim(),
+          "timestamp": ts,
+          "signature": sig,
+          "User-Agent": "DeltaQuantPro-Android/1.0",
+          "Accept": "application/json"
+        };
+        if (bodyStr) headers["Content-Type"] = "application/json";
+
+        const url = `${getDeltaBase()}${path}${qs}`;
+        const res = await nativeHttpCall(method, url, headers, bodyStr, 10000);
+        let parsed = null;
+        try { parsed = JSON.parse(res.text); } catch { throw new Error(`HTTP ${res.status}: ${res.text.slice(0, 80)}`); }
+        if (res.status < 200 || res.status >= 300 || parsed.success === false) {
+          const errCode = parsed?.error?.code || "";
+          const errCtx = parsed?.error?.context ? " " + JSON.stringify(parsed.error.context) : "";
+          throw new Error(`${errCode || "HTTP " + res.status}${errCtx}`);
+        }
+        return parsed.result;
+      }
+
+      // =======================================================================
+      // INSTITUTIONAL NON-LAGGING QUANT ENGINE (ZERO RSI / MACD / SUPERTREND)
+      // =======================================================================
+      function computeQuantTelemetry(rawCandles, resMinutes = 5) {
+        if (!Array.isArray(rawCandles) || rawCandles.length < 25) return null;
+        const c = rawCandles
+          .map((x) => ({
+            t: Number(x.time),
+            o: Number(x.open),
+            h: Number(x.high),
+            l: Number(x.low),
+            c: Number(x.close),
+            v: Number(x.volume || 0)
+          }))
+          .filter((x) => x.o > 0 && x.h > 0 && x.l > 0 && x.c > 0)
+          .sort((a, b) => a.t - b.t);
+
+        if (c.length < 25) return null;
+        const n = c.length;
+
+        // 1. ATR(14)
+        const trs = [];
+        for (let i = 1; i < n; i++) {
+          trs.push(Math.max(c[i].h - c[i].l, Math.abs(c[i].h - c[i - 1].c), Math.abs(c[i].l - c[i - 1].c)));
+        }
+        const atr14 = trs.slice(-14).reduce((s, x) => s + x, 0) / 14;
+        const atrPct = (atr14 / c[n - 1].c) * 100;
+
+        // 2. Yang-Zhang Realized Volatility (20-bar)
+        const yzWin = 20;
+        const k = 0.34 / (1.34 + (yzWin + 1) / (yzWin - 1));
+        const ro = [], rc = [], rs = [];
+        for (let i = n - yzWin; i < n; i++) {
+          const prevC = c[i - 1].c;
+          const o_i = Math.log(c[i].o / prevC);
+          const c_i = Math.log(c[i].c / c[i].o);
+          const u_i = Math.log(c[i].h / c[i].o);
+          const d_i = Math.log(c[i].l / c[i].o);
+          ro.push(o_i);
+          rc.push(c_i);
+          rs.push(u_i * (u_i - c_i) + d_i * (d_i - c_i));
+        }
+        const mean = (arr) => arr.reduce((s, x) => s + x, 0) / arr.length;
+        const variance = (arr) => {
+          const m = mean(arr);
+          return arr.reduce((s, x) => s + (x - m) * (x - m), 0) / Math.max(1, arr.length - 1);
+        };
+        const varO = variance(ro);
+        const varC = variance(rc);
+        const varRS = mean(rs);
+        const yzVar = Math.max(0, varO + k * varC + (1 - k) * varRS);
+        const barsPerYear = (365 * 24 * 60) / resMinutes;
+        const yzAnnPct = Math.sqrt(yzVar * barsPerYear) * 100;
+
+        // Multi-tier Volatility Regime
+        let volRegime = "NORMAL";
+        if (yzAnnPct < 30) volRegime = "LOW_VOL";
+        else if (yzAnnPct > 85) volRegime = "EXTREME";
+        else if (yzAnnPct > 60) volRegime = "HIGH_VOL";
+
+        // 3. Kaufman's Efficiency Ratio (KER-10)
+        const kerLen = 10;
+        const direction = Math.abs(c[n - 1].c - c[n - 1 - kerLen].c);
+        let volSum = 0;
+        for (let i = n - kerLen; i < n; i++) volSum += Math.abs(c[i].c - c[i - 1].c);
+        const ker = volSum > 0 ? direction / volSum : 0;
+
+        // 4. CUSUM Structural Impulse Detector (threshold = 1.65 * ATR14)
+        const cusumThresh = atr14 * 1.65;
+        let sPos = 0, sNeg = 0, cusumDir = "NEUTRAL", cusumScore = 0;
+        for (let i = Math.max(1, n - 20); i < n; i++) {
+          const diff = c[i].c - c[i - 1].c;
+          sPos = Math.max(0, sPos + diff);
+          sNeg = Math.min(0, sNeg + diff);
+          if (sPos > cusumThresh) { cusumDir = "BULL_IMPULSE"; cusumScore = sPos / atr14; sPos = 0; }
+          else if (Math.abs(sNeg) > cusumThresh) { cusumDir = "BEAR_IMPULSE"; cusumScore = -Math.abs(sNeg) / atr14; sNeg = 0; }
+        }
+        if (cusumDir === "NEUTRAL") {
+          cusumScore = (sPos > Math.abs(sNeg) ? sPos : sNeg) / Math.max(atr14, 1e-9);
+        }
+
+        // 5. Initial Balance / Opening Range (First 6 bars of latest 36-bar session window)
+        const sess = c.slice(-36);
+        const ibBars = sess.slice(0, 6);
+        const ibHigh = Math.max(...ibBars.map((b) => b.h));
+        const ibLow = Math.min(...ibBars.map((b) => b.l));
+        const last = c[n - 1];
+        const prev1 = c[n - 2];
+        const prev2 = c[n - 3];
+        let orbState = "INSIDE_IB";
+        if (last.c > ibHigh) orbState = "ORB_UP";
+        else if (last.c < ibLow) orbState = "ORB_DOWN";
+
+        // 6. Liquidity Sweep + Market Structure Shift (MSS) + Fair Value Gap (FVG)
+        const swingLookback = c.slice(n - 18, n - 3);
+        const swingHigh = Math.max(...swingLookback.map((b) => b.h));
+        const swingLow = Math.min(...swingLookback.map((b) => b.l));
+        const bullSweep = (prev1.l < swingLow && prev1.c > swingLow) || (last.l < swingLow && last.c > swingLow);
+        const bearSweep = (prev1.h > swingHigh && prev1.c < swingHigh) || (last.h > swingHigh && last.c < swingHigh);
+
+        const bullMSS = last.c > prev1.h && prev1.c >= prev2.l;
+        const bearMSS = last.c < prev1.l && prev1.c <= prev2.h;
+
+        const bullFVG = last.l > prev2.h;
+        const bearFVG = last.h < prev2.l;
+
+        // 7. Candle-Structure Stop-Loss Anchored to -1 & -2 Bar Extremes
+        const longSL = Math.min(prev1.l, prev2.l);
+        const shortSL = Math.max(prev1.h, prev2.h);
+
+        // Composite Non-Lagging Directional Bias
+        let bias = "NEUTRAL";
+        let signalStrength = 0;
+        if ((cusumDir === "BULL_IMPULSE" || orbState === "ORB_UP" || bullSweep) && (bullMSS || bullFVG) && ker >= 0.35) {
+          bias = "BULL";
+          signalStrength = Math.min(100, Math.round(ker * 60 + (bullSweep ? 20 : 0) + (bullFVG ? 12 : 0) + (orbState === "ORB_UP" ? 12 : 0)));
+        } else if ((cusumDir === "BEAR_IMPULSE" || orbState === "ORB_DOWN" || bearSweep) && (bearMSS || bearFVG) && ker >= 0.35) {
+          bias = "BEAR";
+          signalStrength = Math.min(100, Math.round(ker * 60 + (bearSweep ? 20 : 0) + (bearFVG ? 12 : 0) + (orbState === "ORB_DOWN" ? 12 : 0)));
+        } else if (ker <= 0.30 && volRegime !== "EXTREME") {
+          bias = "RANGE_DECAY";
+          signalStrength = Math.round((1 - ker) * 85);
+        }
+
+        return {
+          candles: c,
+          price: last.c,
+          atr14, atrPct,
+          yzAnnPct, volRegime,
+          ker, cusumDir, cusumScore,
+          ibHigh, ibLow, orbState,
+          swingHigh, swingLow,
+          bullSweep, bearSweep,
+          bullMSS, bearMSS,
+          bullFVG, bearFVG,
+          longSL, shortSL,
+          bias, signalStrength
+        };
+      }
+
+      // =======================================================================
+      // IST TIME & 0DTE EXPIRY HELPERS (Delta Daily Expiry = 17:30 IST)
+      // =======================================================================
+      function getISTNow() {
+        const utcMs = Date.now() + new Date().getTimezoneOffset() * 60000;
+        return new Date(utcMs + 5.5 * 3600000);
+      }
+
+      function formatExpiryDDMMYYYY(dayOffset = 0) {
+        const ist = getISTNow();
+        // Auto-roll to tomorrow if >= 17:30 IST when dayOffset === 0
+        const mins = ist.getHours() * 60 + ist.getMinutes();
+        const extra = (dayOffset === 0 && mins >= 17 * 60 + 30) ? 1 : dayOffset;
+        const target = new Date(ist.getTime() + extra * 86400000);
+        const dd = String(target.getDate()).padStart(2, "0");
+        const mm = String(target.getMonth() + 1).padStart(2, "0");
+        const yyyy = target.getFullYear();
+        return `${dd}-${mm}-${yyyy}`;
+      }
+
+      function isWithinISTWindow(startHHMM, endHHMM) {
+        if (!startHHMM || !endHHMM) return true;
+        const ist = getISTNow();
+        const cur = ist.getHours() * 60 + ist.getMinutes();
+        const [sh, sm] = startHHMM.split(":").map(Number);
+        const [eh, em] = endHHMM.split(":").map(Number);
+        const start = sh * 60 + sm;
+        const end = eh * 60 + em;
+        if (start <= end) return cur >= start && cur <= end;
+        return cur >= start || cur <= end; // crosses midnight
+      }
+
+      // =======================================================================
+      // DEPLOYABLE STRATEGIES (Matching User's Exact Quant Style)
+      // =======================================================================
+      const DEFAULT_STRATEGIES = [
+        {
+          id: "polaris_0dte",
+          name: "Polaris 0DTE Quant",
+          subtitle: "ITM1/ITM2 Option Buyer • ATM Fallback • -1/-2 Bar SL",
+          type: "option_buy",
+          asset: "BTC",
+          symbol: "BTCUSD",
+          timeframe: "5m",
+          moneyness: "ITM1", // ITM2 | ITM1 | ATM
+          lots: 1,
+          minKer: 0.40,
+          maxYzVol: 82,
+          startIST: "00:00",
+          endIST: "23:59",
+          enabled: false,
+          activeTrade: null
+        },
+        {
+          id: "obsidian_fut",
+          name: "Obsidian Futures Confluence",
+          subtitle: "BTC/ETH Perp • Sweep + MSS + KER + -1/-2 Structural SL",
+          type: "futures",
+          asset: "BTC",
+          symbol: "BTCUSD",
+          productId: 27,
+          timeframe: "15m",
+          lots: 1,
+          minKer: 0.42,
+          maxYzVol: 85,
+          rrTarget: 2.0,
+          startIST: "00:00",
+          endIST: "23:59",
+          enabled: false,
+          activeTrade: null
+        },
+        {
+          id: "aegis_spread",
+          name: "Aegis 0DTE Credit Spread",
+          subtitle: "Defined-Risk OTM Seller + Wing • Expiry Decay Window",
+          type: "credit_spread",
+          asset: "BTC",
+          symbol: "BTCUSD",
+          timeframe: "5m",
+          otmSteps: 2,
+          wingSteps: 2,
+          lots: 1,
+          maxKer: 0.32,
+          maxYzVol: 65,
+          startIST: "00:00",
+          endIST: "10:00",
+          enabled: false,
+          activeTrade: null
+        },
+        {
+          id: "eth_impulse",
+          name: "ETHUSD Impulse Ignition",
+          subtitle: "ETH Perp / 0DTE • CUSUM + FVG + ORB Breakout",
+          type: "futures",
+          asset: "ETH",
+          symbol: "ETHUSD",
+          productId: 3136,
+          timeframe: "5m",
+          lots: 1,
+          minKer: 0.44,
+          maxYzVol: 90,
+          rrTarget: 1.8,
+          startIST: "00:00",
+          endIST: "23:59",
+          enabled: false,
+          activeTrade: null
+        }
+      ];
+
+      function loadStrategies() {
+        try {
+          const s = JSON.parse(localStorage.getItem("dq_strategies") || "null");
+          if (Array.isArray(s) && s.length) return s;
+        } catch {}
+        return JSON.parse(JSON.stringify(DEFAULT_STRATEGIES));
+      }
+
+      let strategies = loadStrategies();
+      function saveStrategies() { localStorage.setItem("dq_strategies", JSON.stringify(strategies)); }
+
+      let paperTrades = [];
+      try { paperTrades = JSON.parse(localStorage.getItem("dq_paper_trades") || "[]"); } catch {}
+      function savePaperTrades() { localStorage.setItem("dq_paper_trades", JSON.stringify(paperTrades.slice(0, 60))); }
+
+      let engineLogs = [];
+      try { engineLogs = JSON.parse(localStorage.getItem("dq_logs") || "[]"); } catch {}
+      function addLog(msg, level = "info") {
+        const ist = getISTNow();
+        const t = `${String(ist.getHours()).padStart(2, "0")}:${String(ist.getMinutes()).padStart(2, "0")}:${String(ist.getSeconds()).padStart(2, "0")}`;
+        engineLogs.unshift({ t, msg, level });
+        engineLogs = engineLogs.slice(0, 80);
+        localStorage.setItem("dq_logs", JSON.stringify(engineLogs));
+      }
+
+      // =======================================================================
+      // RUNTIME STATE
+      // =======================================================================
+      const TAB_ORDER = ["desk", "strategies", "chain", "positions", "system"];
+      let activeTab = "desk";
+      let deskSymbol = "BTCUSD";
+      let deskTf = "5m";
+      let chainAsset = "BTC";
+      let chainDayOffset = 0;
+      let tickers = { BTCUSD: null, ETHUSD: null };
+      let deskQuant = null;
+      let optionChain = [];
+      let liveBalances = [];
+      let livePositions = [];
+      let liveOrders = [];
+      let nativeShellInfo = null;
+      let latestOtaMeta = null;
+      let detectedIp = "";
+      let engineRunning = false;
+      let engineTimer = null;
+      let busyCounter = 0;
+      let editingStratId = null;
+      let lastBackPress = 0;
+
+      const mainView = document.getElementById("mainView");
+      const mainScroller = document.getElementById("mainScroller");
+      const appHeader = document.getElementById("appHeader");
+      const topLoader = document.getElementById("topLoader");
+      const dockSlider = document.getElementById("dockSlider");
+      const modeBadge = document.getElementById("modeBadge");
+      const otaPill = document.getElementById("otaPill");
+      const subVer = document.getElementById("subVer");
+
+      document.querySelectorAll(".nav-ic[data-ic]").forEach((el) => { el.innerHTML = SVG[el.dataset.ic] || ""; });
+      subVer.textContent = `v${EFFECTIVE_VERSION} • ${BOOT_INFO.source === "ota" ? "OTA" : "APK"} • ${cfg.env.toUpperCase()}`;
+
+      function esc(s = "") {
+        return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      }
+      function fmt(n, d = 2) {
+        const num = Number(n);
+        return Number.isFinite(num) ? num.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—";
+      }
+      function haptic(ms = 9) { if (navigator.vibrate) try { navigator.vibrate(ms); } catch {} }
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2500);
+      }
+      function setLoading(on) {
+        busyCounter = Math.max(0, busyCounter + (on ? 1 : -1));
+        topLoader.classList.toggle("active", busyCounter > 0);
+      }
+
+      function syncModeBadge() {
+        const isLive = cfg.execMode === "live";
+        modeBadge.className = "pill " + (isLive ? "live" : "paper");
+        modeBadge.innerHTML = `<span class="live-dot ${engineRunning ? "pulse" : ""}"></span><span>${isLive ? "LIVE AUTO" : "PAPER"}</span>`;
+        subVer.textContent = `v${EFFECTIVE_VERSION} • ${cfg.env === "live" ? "Delta India" : "Testnet"}`;
+      }
+
+      // --- Native Insets & Theme ---
+      function syncNativeInsets() {
+        try {
+          if (window.DeltaNative && typeof window.DeltaNative.getInsets === "function") {
+            const p = JSON.parse(window.DeltaNative.getInsets());
+            nativeShellInfo = p;
+            if (typeof p.top === "number") document.documentElement.style.setProperty("--native-safe-top", `${p.top}px`);
+            if (typeof p.bottom === "number") document.documentElement.style.setProperty("--native-safe-bottom", `${p.bottom}px`);
+            document.body.classList.toggle("ime-open", Boolean(p.ime));
+            if (typeof window.DeltaNative.requestInsets === "function") window.DeltaNative.requestInsets();
+          }
+        } catch {}
+      }
+      window.__onNativeInsets = function (t, b, ime) {
+        nativeShellInfo = { ...(nativeShellInfo || {}), top: t, bottom: b, ime: Boolean(ime), edgeToEdge: true };
+        if (typeof t === "number") document.documentElement.style.setProperty("--native-safe-top", `${t}px`);
+        if (typeof b === "number") document.documentElement.style.setProperty("--native-safe-bottom", `${b}px`);
+        document.body.classList.toggle("ime-open", Boolean(ime));
+      };
+
+      document.addEventListener("focusin", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) document.body.classList.add("ime-open");
+      });
+      document.addEventListener("focusout", () => {
+        setTimeout(() => {
+          const el = document.activeElement;
+          if (!el || (el.tagName !== "INPUT" && el.tagName !== "TEXTAREA" && el.tagName !== "SELECT")) document.body.classList.remove("ime-open");
+        }, 120);
+      });
+
+      const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+      function applyTheme(mode) {
+        localStorage.setItem("dq_theme", mode);
+        const dark = mode === "dark" || (mode === "auto" && mqDark.matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.getElementById("themeBtn").textContent = mode === "auto" ? "◐" : dark ? "☾" : "☀";
+        try {
+          if (window.DeltaNative && typeof window.DeltaNative.setSystemBarTheme === "function") {
+            window.DeltaNative.setSystemBarTheme(!dark);
+          }
+        } catch {}
+      }
+      document.getElementById("themeBtn").onclick = () => {
+        haptic();
+        const ord = ["dark", "light", "auto"];
+        const cur = localStorage.getItem("dq_theme") || "dark";
+        applyTheme(ord[(ord.indexOf(cur) + 1) % ord.length]);
+      };
+
+      function applyKeepScreenOn(flag) {
+        cfg.keepScreenOn = Boolean(flag);
+        saveCfg();
+        try {
+          if (window.DeltaNative && typeof window.DeltaNative.setKeepScreenOn === "function") {
+            window.DeltaNative.setKeepScreenOn(cfg.keepScreenOn);
+          }
+        } catch {}
+      }
+
+      // Scroll header shadow
+      let scTick = false;
+      mainScroller.addEventListener("scroll", () => {
+        if (scTick) return;
+        scTick = true;
+        requestAnimationFrame(() => {
+          appHeader.classList.toggle("scrolled", mainScroller.scrollTop > 12);
+          scTick = false;
+        });
+      }, { passive: true });
+
+      // =======================================================================
+      // DATA FETCHERS (TICKERS, CANDLES, OPTION CHAIN, ACCOUNT)
+      // =======================================================================
+      async function refreshDeskData(silent = false) {
+        if (!silent) setLoading(true);
+        try {
+          const resMap = { "1m": 60, "5m": 300, "15m": 900, "1h": 3600 };
+          const sec = resMap[deskTf] || 300;
+          const end = Math.floor(Date.now() / 1000);
+          const start = end - sec * 65;
+
+          const [btcRes, ethRes, canRes] = await Promise.allSettled([
+            deltaPublic("/v2/tickers/BTCUSD"),
+            deltaPublic("/v2/tickers/ETHUSD"),
+            deltaPublic("/v2/history/candles", { symbol: deskSymbol, resolution: deskTf, start, end })
+          ]);
+
+          if (btcRes.status === "fulfilled" && btcRes.value) tickers.BTCUSD = btcRes.value;
+          if (ethRes.status === "fulfilled" && ethRes.value) tickers.ETHUSD = ethRes.value;
+          if (canRes.status === "fulfilled" && Array.isArray(canRes.value)) {
+            deskQuant = computeQuantTelemetry(canRes.value, sec / 60);
+          }
+          if (activeTab === "desk") renderDeskTab();
+        } catch (err) {
+          if (!silent) toast("Feed error: " + err.message);
+        } finally {
+          if (!silent) setLoading(false);
+        }
+      }
+
+      async function fetchOptionChain(asset = chainAsset, dayOffset = chainDayOffset) {
+        const expiry = formatExpiryDDMMYYYY(dayOffset);
+        const list = await deltaPublic("/v2/tickers", {
+          contract_types: "call_options,put_options",
+          underlying_asset_symbols: asset,
+          expiry_date: expiry
+        });
+        return { expiry, list: Array.isArray(list) ? list : [] };
+      }
+
+      async function refreshChainTab() {
+        setLoading(true);
+        try {
+          const res = await fetchOptionChain(chainAsset, chainDayOffset);
+          optionChain = res.list;
+          if (activeTab === "chain") renderChainTab(res.expiry);
+        } catch (err) {
+          toast("Chain error: " + err.message);
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      async function refreshAccountData(silent = false) {
+        if (!cfg.apiKey || !cfg.apiSecret) {
+          if (activeTab === "positions") renderPositionsTab();
+          return;
+        }
+        if (!silent) setLoading(true);
+        try {
+          const [balRes, posRes, ordRes] = await Promise.allSettled([
+            deltaSigned("GET", "/v2/wallet/balances"),
+            deltaSigned("GET", "/v2/positions/margined"),
+            deltaSigned("GET", "/v2/orders", { state: "open" })
+          ]);
+          if (balRes.status === "fulfilled") liveBalances = Array.isArray(balRes.value) ? balRes.value : [];
+          if (posRes.status === "fulfilled") livePositions = Array.isArray(posRes.value) ? posRes.value : [];
+          if (ordRes.status === "fulfilled") liveOrders = Array.isArray(ordRes.value) ? ordRes.value : [];
+          if (activeTab === "positions") renderPositionsTab();
+        } catch (err) {
+          if (!silent) toast("Account error: " + err.message);
+        } finally {
+          if (!silent) setLoading(false);
+        }
+      }
+
+      // =======================================================================
+      // ORDER EXECUTION ENGINE (PAPER SIMULATOR + LIVE DELTA INDIA EXECUTION)
+      // =======================================================================
+      async function executeOrder({ productId, symbol, side, size, orderType = "market_order", limitPrice = null, stopPrice = null, reduceOnly = false, tag = "" }) {
+        const qty = Math.max(1, Math.round(Number(size) || 1));
+        if (cfg.execMode !== "live") {
+          const simOrder = {
+            id: "PAPER-" + Date.now().toString().slice(-6),
+            productId, symbol, side, size: qty, orderType, limitPrice, stopPrice, reduceOnly, tag,
+            time: new Date().toLocaleTimeString("en-IN", { hour12: false }),
+            status: "PAPER_FILLED"
+          };
+          paperTrades.unshift(simOrder);
+          savePaperTrades();
+          addLog(`[PAPER] ${side.toUpperCase()} ${qty}x ${symbol} (${tag || orderType})`, "bull");
+          toast(`Paper ${side.toUpperCase()} ${qty}x ${symbol}`);
+          return simOrder;
+        }
+
+        // Real Live Delta Exchange India Order
+        const payload = {
+          product_id: Number(productId),
+          size: qty,
+          side: side.toLowerCase(),
+          order_type: orderType
+        };
+        if (limitPrice !== null && orderType === "limit_order") payload.limit_price = String(limitPrice);
+        if (stopPrice !== null) {
+          payload.stop_order_type = "stop_loss_order";
+          payload.stop_price = String(stopPrice);
+        }
+        if (reduceOnly) payload.reduce_only = true;
+
+        const res = await deltaSigned("POST", "/v2/orders", {}, payload);
+        addLog(`[LIVE] ${side.toUpperCase()} ${qty}x ${symbol} (#${res?.id || "ok"})`, "bull");
+        toast(`LIVE ${side.toUpperCase()} ${qty}x ${symbol} placed!`);
+        return res;
+      }
+
+      function pickOptionStrike(chainList, spot, optionType, moneyness = "ITM1") {
+        // optionType: "call_options" | "put_options"
+        const filtered = chainList
+          .filter((x) => x.contract_type === optionType && Number(x.strike_price) > 0)
+          .sort((a, b) => Number(a.strike_price) - Number(b.strike_price));
+        if (!filtered.length) return null;
+
+        // Find ATM index
+        let atmIdx = 0, bestDiff = Infinity;
+        filtered.forEach((x, i) => {
+          const d = Math.abs(Number(x.strike_price) - spot);
+          if (d < bestDiff) { bestDiff = d; atmIdx = i; }
+        });
+
+        let targetIdx = atmIdx;
+        const isCall = optionType === "call_options";
+        if (moneyness === "ITM1") targetIdx = isCall ? atmIdx - 1 : atmIdx + 1;
+        else if (moneyness === "ITM2") targetIdx = isCall ? atmIdx - 2 : atmIdx + 2;
+        else if (moneyness.startsWith("OTM")) {
+          const step = Number(moneyness.replace("OTM", "")) || 2;
+          targetIdx = isCall ? atmIdx + step : atmIdx - step;
+        }
+
+        // Strict moneyness cap with ATM fallback if strike missing/illiquid
+        if (targetIdx < 0 || targetIdx >= filtered.length) targetIdx = atmIdx;
+        const picked = filtered[targetIdx];
+        const bid = Number(picked?.quotes?.best_bid || 0);
+        const ask = Number(picked?.quotes?.best_ask || 0);
+        if (moneyness.startsWith("ITM") && ask > 0 && bid > 0 && ((ask - bid) / ask) > 0.12) {
+          return filtered[atmIdx]; // ATM fallback when ITM spread too wide
+        }
+        return picked;
+      }
+
+      // =======================================================================
+      // AUTOMATED STRATEGY ENGINE LOOP (Evaluates Enabled Strategies Live)
+      // =======================================================================
+      async function runStrategyCycle() {
+        const activeStrats = strategies.filter((s) => s.enabled);
+        if (!activeStrats.length) return;
+
+        // Check max daily trades guard
+        const todayStr = getISTNow().toDateString();
+        const todayCount = Number(localStorage.getItem("dq_trades_" + todayStr) || "0");
+        if (todayCount >= Number(cfg.maxTradesPerDay || 6)) {
+          addLog(`Daily max trades (${cfg.maxTradesPerDay}) reached — auto-entries paused.`, "warn");
+          return;
+        }
+
+        for (const st of activeStrats) {
+          if (!isWithinISTWindow(st.startIST, st.endIST)) continue;
+          try {
+            const resMap = { "1m": 60, "5m": 300, "15m": 900, "1h": 3600 };
+            const sec = resMap[st.timeframe] || 300;
+            const end = Math.floor(Date.now() / 1000);
+            const candles = await deltaPublic("/v2/history/candles", { symbol: st.symbol, resolution: st.timeframe, start: end - sec * 60, end });
+            const q = computeQuantTelemetry(candles, sec / 60);
+            if (!q) continue;
+
+            // 1. Check active trade structural SL / exit
+            if (st.activeTrade) {
+              const tr = st.activeTrade;
+              if (st.type === "futures") {
+                const hitSL = tr.side === "buy" ? q.price <= tr.sl : q.price >= tr.sl;
+                const hitTP = tr.side === "buy" ? q.price >= tr.tp : q.price <= tr.tp;
+                if (hitSL || hitTP) {
+                  await executeOrder({
+                    productId: st.productId, symbol: st.symbol,
+                    side: tr.side === "buy" ? "sell" : "buy", size: st.lots,
+                    reduceOnly: true, tag: `${st.name} ${hitTP ? "TP" : "SL"}`
+                  });
+                  st.activeTrade = null;
+                  saveStrategies();
+                }
+              }
+              continue;
+            }
+
+            // 2. Entry Evaluation (Strict Non-Lagging Quant Filters)
+            if (q.yzAnnPct > Number(st.maxYzVol || 85)) {
+              addLog(`[${st.name}] Skipped: YZ-RV ${q.yzAnnPct.toFixed(1)}% > cap ${st.maxYzVol}%`, "warn");
+              continue;
+            }
+
+            if (st.type === "futures" && (q.bias === "BULL" || q.bias === "BEAR") && q.ker >= Number(st.minKer || 0.40)) {
+              const side = q.bias === "BULL" ? "buy" : "sell";
+              const sl = side === "buy" ? q.longSL : q.shortSL;
+              const risk = Math.max(q.atr14 * 0.5, Math.abs(q.price - sl));
+              const tp = side === "buy" ? q.price + risk * Number(st.rrTarget || 2) : q.price - risk * Number(st.rrTarget || 2);
+
+              await executeOrder({ productId: st.productId, symbol: st.symbol, side, size: st.lots, tag: `${st.name} Entry` });
+              if (cfg.execMode === "live") {
+                // Also place exchange-side reduce_only stop-loss anchored to -1/-2 bar extreme
+                await executeOrder({
+                  productId: st.productId, symbol: st.symbol,
+                  side: side === "buy" ? "sell" : "buy", size: st.lots,
+                  stopPrice: sl.toFixed(1), reduceOnly: true, tag: `${st.name} -1/-2 SL`
+                });
+              }
+              st.activeTrade = { side, entry: q.price, sl, tp, time: Date.now() };
+              localStorage.setItem("dq_trades_" + todayStr, String(todayCount + 1));
+              saveStrategies();
+            } else if (st.type === "option_buy" && (q.bias === "BULL" || q.bias === "BEAR") && q.ker >= Number(st.minKer || 0.40)) {
+              const chain = await fetchOptionChain(st.asset, 0);
+              const optType = q.bias === "BULL" ? "call_options" : "put_options";
+              const leg = pickOptionStrike(chain.list, q.price, optType, st.moneyness || "ITM1");
+              if (!leg) continue;
+              await executeOrder({ productId: leg.product_id, symbol: leg.symbol, side: "buy", size: st.lots, tag: `${st.name} ${st.moneyness}` });
+              st.activeTrade = { side: "buy", symbol: leg.symbol, productId: leg.product_id, entry: Number(leg.mark_price || 0), sl: q.bias === "BULL" ? q.longSL : q.shortSL, time: Date.now() };
+              localStorage.setItem("dq_trades_" + todayStr, String(todayCount + 1));
+              saveStrategies();
+            } else if (st.type === "credit_spread" && q.ker <= Number(st.maxKer || 0.32)) {
+              const chain = await fetchOptionChain(st.asset, 0);
+              const shortPut = pickOptionStrike(chain.list, q.price, "put_options", "OTM" + (st.otmSteps || 2));
+              const longPut = pickOptionStrike(chain.list, q.price, "put_options", "OTM" + ((st.otmSteps || 2) + (st.wingSteps || 2)));
+              if (!shortPut || !longPut || shortPut.product_id === longPut.product_id) continue;
+              // Always buy protective wing FIRST to cap margin & tail risk!
+              await executeOrder({ productId: longPut.product_id, symbol: longPut.symbol, side: "buy", size: st.lots, tag: `${st.name} Hedge Wing` });
+              await executeOrder({ productId: shortPut.product_id, symbol: shortPut.symbol, side: "sell", size: st.lots, tag: `${st.name} Short Leg` });
+              st.activeTrade = { side: "spread", symbol: `${shortPut.symbol}/${longPut.symbol}`, time: Date.now() };
+              localStorage.setItem("dq_trades_" + todayStr, String(todayCount + 1));
+              saveStrategies();
+            }
+          } catch (err) {
+            addLog(`[${st.name}] Error: ${err.message}`, "bear");
+          }
+        }
+        if (activeTab === "strategies") renderStrategiesTab();
+      }
+
+      function toggleEngineLoop() {
+        haptic(14);
+        if (engineRunning) {
+          engineRunning = false;
+          clearInterval(engineTimer);
+          engineTimer = null;
+          addLog("Algo Engine STOPPED.", "warn");
+          toast("Algo Engine stopped");
+        } else {
+          if (!strategies.some((s) => s.enabled)) {
+            toast("Enable at least 1 strategy first");
+            return;
+          }
+          engineRunning = true;
+          addLog(`Algo Engine STARTED (${cfg.execMode.toUpperCase()} • ${cfg.pollSec}s cycle)`, "bull");
+          toast(`Engine running (${cfg.execMode.toUpperCase()})`);
+          runStrategyCycle();
+          engineTimer = setInterval(runStrategyCycle, Math.max(8, Number(cfg.pollSec || 15)) * 1000);
+        }
+        syncModeBadge();
+        if (activeTab === "strategies") renderStrategiesTab();
+      }
+
+      // =======================================================================
+      // MINI CANDLESTICK + IB + STRUCTURAL SL CANVAS RENDERER
+      // =======================================================================
+      function drawQuantChart(canvas, q) {
+        if (!canvas || !q || !q.candles?.length) return;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = canvas.clientWidth || 320;
+        const h = 170;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+
+        const bars = q.candles.slice(-36);
+        const hi = Math.max(...bars.map((b) => b.h), q.ibHigh);
+        const lo = Math.min(...bars.map((b) => b.l), q.ibLow);
+        const span = Math.max(hi - lo, 1e-6);
+        const padT = 14, padB = 16, padX = 10;
+        const plotH = h - padT - padB;
+        const yOf = (p) => padT + ((hi - p) / span) * plotH;
+
+        // IB High / Low dashed lines
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+        [q.ibHigh, q.ibLow].forEach((lvl) => {
+          const y = yOf(lvl);
+          ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(w - padX, y); ctx.stroke();
+        });
+        // -1/-2 Structural SL line
+        ctx.strokeStyle = "rgba(245, 158, 11, 0.72)";
+        const slY = yOf(q.bias === "BEAR" ? q.shortSL : q.longSL);
+        ctx.beginPath(); ctx.moveTo(padX, slY); ctx.lineTo(w - padX, slY); ctx.stroke();
+        ctx.restore();
+
+        // Candles
+        const step = (w - padX * 2) / bars.length;
+        const cw = Math.max(2, Math.floor(step * 0.62));
+        bars.forEach((b, i) => {
+          const cx = padX + i * step + step / 2;
+          const up = b.c >= b.o;
+          ctx.strokeStyle = up ? "#22c55e" : "#f87171";
+          ctx.fillStyle = up ? "#22c55e" : "#f87171";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(cx, yOf(b.h)); ctx.lineTo(cx, yOf(b.l)); ctx.stroke();
+          const top = yOf(Math.max(b.o, b.c));
+          const bot = yOf(Math.min(b.o, b.c));
+          ctx.fillRect(cx - cw / 2, top, cw, Math.max(1.5, bot - top));
+        });
+
+        // Labels
+        ctx.font = "bold 10px ui-monospace, monospace";
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillText("IB H " + q.ibHigh.toFixed(1), padX + 2, Math.max(11, yOf(q.ibHigh) - 3));
+        ctx.fillStyle = "#f59e0b";
+        ctx.fillText("SL(-1/-2) " + (q.bias === "BEAR" ? q.shortSL : q.longSL).toFixed(1), w - 118, Math.min(h - 4, slY - 3));
+      }
+
+      // =======================================================================
+      // TAB 1: DESK (LIVE PRICES + NON-LAGGING QUANT TELEMETRY + CHART)
+      // =======================================================================
+      function renderDeskTab() {
+        const tk = tickers[deskSymbol];
+        const btc = tickers.BTCUSD;
+        const eth = tickers.ETHUSD;
+        const q = deskQuant;
+        const biasCls = q?.bias === "BULL" ? "bull" : q?.bias === "BEAR" ? "bear" : q?.bias === "RANGE_DECAY" ? "warn" : "";
+
+        mainView.innerHTML = `
+          ${latestOtaMeta && compareSemver(latestOtaMeta.version, EFFECTIVE_VERSION) > 0 ? `
+            <div class="card hi">
+              <div class="row-between">
+                <span class="badge grad">OTA v${esc(latestOtaMeta.version)} Ready</span>
+                <button class="btn grad sm" id="deskOtaBtn" style="width:auto;">Install Now</button>
+              </div>
+            </div>` : ""}
+
+          <div class="m-grid" style="margin-top:0;margin-bottom:12px;">
+            <div class="card ${deskSymbol === "BTCUSD" ? "hi" : ""}" style="margin:0;padding:13px;cursor:pointer;" data-sym="BTCUSD">
+              <div class="row-between"><span class="badge">BTCUSD</span><span class="sub mono">${btc?.funding_rate ? (Number(btc.funding_rate) * 100).toFixed(3) + "%" : "PERP"}</span></div>
+              <div class="price-big mono" style="font-size:1.25rem;margin-top:7px;">$${btc ? fmt(btc.mark_price || btc.close, 1) : "—"}</div>
+              <div class="sub mono" style="margin-top:2px;">₹${btc ? fmt((btc.mark_price || btc.close) * cfg.usdInr, 0) : "—"}</div>
+            </div>
+            <div class="card ${deskSymbol === "ETHUSD" ? "hi" : ""}" style="margin:0;padding:13px;cursor:pointer;" data-sym="ETHUSD">
+              <div class="row-between"><span class="badge">ETHUSD</span><span class="sub mono">${eth?.funding_rate ? (Number(eth.funding_rate) * 100).toFixed(3) + "%" : "PERP"}</span></div>
+              <div class="price-big mono" style="font-size:1.25rem;margin-top:7px;">$${eth ? fmt(eth.mark_price || eth.close, 1) : "—"}</div>
+              <div class="sub mono" style="margin-top:2px;">₹${eth ? fmt((eth.mark_price || eth.close) * cfg.usdInr, 0) : "—"}</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <div style="font-weight:800;font-size:1.05rem;">${deskSymbol} Quant Engine</div>
+                <div class="sub">Zero-lagging structure • ${getISTNow().toLocaleTimeString("en-IN", { hour12: false })} IST</div>
+              </div>
+              <button class="pill" id="deskRefreshBtn">${SVG.refresh}<span>Sync</span></button>
+            </div>
+
+            <div class="seg four">
+              ${["1m", "5m", "15m", "1h"].map((tf) => `<button class="seg-b ${deskTf === tf ? "active" : ""}" data-tf="${tf}">${tf}</button>`).join("")}
+            </div>
+
+            <div class="chart-wrap"><canvas class="kline" id="quantChart"></canvas></div>
+
+            ${q ? `
+              <div class="row-between" style="margin-top:11px;">
+                <span class="badge ${biasCls}">Signal: ${esc(q.bias)} (${q.signalStrength}%)</span>
+                <span class="badge ${q.volRegime === "EXTREME" ? "bear" : q.volRegime === "HIGH_VOL" ? "warn" : "bull"}">${esc(q.volRegime)}</span>
+              </div>
+
+              <div class="m-grid three">
+                <div class="m-box">
+                  <label>Yang-Zhang RV</label>
+                  <div class="val mono">${q.yzAnnPct.toFixed(1)}%</div>
+                  <div class="hint">Annualized</div>
+                </div>
+                <div class="m-box">
+                  <label>Kaufman KER</label>
+                  <div class="val mono" style="color:${q.ker >= 0.4 ? "var(--bull)" : q.ker <= 0.3 ? "var(--warn)" : "var(--text)"}">${q.ker.toFixed(2)}</div>
+                  <div class="hint">${q.ker >= 0.4 ? "Clean Trend" : q.ker <= 0.3 ? "Chop / Decay" : "Mixed"}</div>
+                </div>
+                <div class="m-box">
+                  <label>CUSUM Shift</label>
+                  <div class="val mono">${q.cusumScore.toFixed(2)}σ</div>
+                  <div class="hint">${esc(q.cusumDir.replace("_", " "))}</div>
+                </div>
+              </div>
+
+              <div class="m-grid">
+                <div class="m-box">
+                  <label>IB / ORB Structure</label>
+                  <div class="val mono" style="font-size:0.86rem;">${esc(q.orbState)}</div>
+                  <div class="hint mono">H $${q.ibHigh.toFixed(1)} • L $${q.ibLow.toFixed(1)}</div>
+                </div>
+                <div class="m-box">
+                  <label>Candle SL (-1 / -2 Bar)</label>
+                  <div class="val mono" style="font-size:0.86rem;color:var(--warn);">L $${q.longSL.toFixed(1)}</div>
+                  <div class="hint mono">S $${q.shortSL.toFixed(1)} • ATR $${q.atr14.toFixed(1)}</div>
+                </div>
+              </div>
+
+              <div class="m-grid three">
+                <div class="m-box"><label>Liq Sweep</label><div class="val" style="font-size:0.84rem;">${q.bullSweep ? "BULL SWEEP" : q.bearSweep ? "BEAR SWEEP" : "None"}</div></div>
+                <div class="m-box"><label>MSS Shift</label><div class="val" style="font-size:0.84rem;">${q.bullMSS ? "BULL MSS" : q.bearMSS ? "BEAR MSS" : "None"}</div></div>
+                <div class="m-box"><label>FVG Gap</label><div class="val" style="font-size:0.84rem;">${q.bullFVG ? "BULL FVG" : q.bearFVG ? "BEAR FVG" : "None"}</div></div>
+              </div>
+            ` : `<div class="empty">Loading live Delta Exchange India candles...</div>`}
+          </div>
+        `;
+
+        if (q) drawQuantChart(document.getElementById("quantChart"), q);
+        const ob = document.getElementById("deskOtaBtn");
+        if (ob) ob.onclick = () => installOtaUpdate();
+        document.getElementById("deskRefreshBtn").onclick = () => { haptic(); refreshDeskData(); };
+        mainView.querySelectorAll("[data-sym]").forEach((el) => {
+          el.onclick = () => { haptic(); deskSymbol = el.dataset.sym; refreshDeskData(); };
+        });
+        mainView.querySelectorAll("[data-tf]").forEach((b) => {
+          b.onclick = () => { haptic(); deskTf = b.dataset.tf; refreshDeskData(); };
+        });
+      }
+
+      // =======================================================================
+      // TAB 2: ALGO STRATEGIES (DEPLOY, EDIT, JSON IMPORT/EXPORT, LOGS)
+      // =======================================================================
+      function renderStrategiesTab() {
+        const enabledCnt = strategies.filter((s) => s.enabled).length;
+
+        mainView.innerHTML = `
+          <div class="card ${engineRunning ? "hi" : ""}">
+            <div class="row-between">
+              <div>
+                <div style="font-weight:800;font-size:1.08rem;">Algo Execution Engine</div>
+                <div class="sub">${enabledCnt} strategies armed • Poll every ${cfg.pollSec}s • ${cfg.execMode.toUpperCase()}</div>
+              </div>
+              <span class="badge ${engineRunning ? "bull" : "warn"}">${engineRunning ? "RUNNING" : "IDLE"}</span>
+            </div>
+            <div class="btn-row">
+              <button class="btn ${engineRunning ? "bear" : "grad"}" id="toggleEngBtn" style="margin-top:0;">
+                ${engineRunning ? "■ Stop Algo Engine" : "▶ Deploy Active Algos"}
+              </button>
+              <button class="btn soft" id="runOnceBtn" style="margin-top:0;width:auto;">Scan 1x</button>
+            </div>
+          </div>
+
+          ${strategies.map((st) => `
+            <div class="card ${st.enabled ? "hi" : ""}">
+              <div class="row-start">
+                <div>
+                  <div style="font-weight:800;font-size:1rem;">${esc(st.name)}</div>
+                  <div class="sub">${esc(st.subtitle)}</div>
+                </div>
+                <label class="sw-wrap">
+                  <input type="checkbox" data-tog="${st.id}" ${st.enabled ? "checked" : ""} />
+                  <span>${st.enabled ? "ON" : "OFF"}</span>
+                </label>
+              </div>
+
+              <div class="m-grid three">
+                <div class="m-box"><label>Instrument</label><div class="val" style="font-size:0.84rem;">${esc(st.symbol)} ${esc(st.timeframe)}</div></div>
+                <div class="m-box"><label>Lots / Mode</label><div class="val" style="font-size:0.84rem;">${st.lots}x • ${esc(st.moneyness || st.type)}</div></div>
+                <div class="m-box"><label>IST Window</label><div class="val mono" style="font-size:0.8rem;">${esc(st.startIST)}–${esc(st.endIST)}</div></div>
+              </div>
+
+              ${st.activeTrade ? `
+                <div class="list-row" style="border:1px solid rgba(34,197,94,0.35);">
+                  <span><strong>Active:</strong> ${esc(st.activeTrade.side.toUpperCase())} ${esc(st.activeTrade.symbol || st.symbol)}</span>
+                  <button class="btn bear sm" data-clr-tr="${st.id}" style="width:auto;">Clear State</button>
+                </div>` : ""}
+
+              ${editingStratId === st.id ? `
+                <div class="form-grid">
+                  <div class="form-item"><label>Lots (Contracts)</label><input class="field" type="number" min="1" id="ed-lots" value="${st.lots}" /></div>
+                  <div class="form-item"><label>Timeframe</label>
+                    <select class="field" id="ed-tf">
+                      ${["1m", "5m", "15m", "1h"].map((t) => `<option value="${t}" ${st.timeframe === t ? "selected" : ""}>${t}</option>`).join("")}
+                    </select>
+                  </div>
+                  <div class="form-item"><label>Start IST (HH:MM)</label><input class="field" id="ed-start" value="${esc(st.startIST)}" /></div>
+                  <div class="form-item"><label>End IST (HH:MM)</label><input class="field" id="ed-end" value="${esc(st.endIST)}" /></div>
+                  <div class="form-item"><label>${st.type === "credit_spread" ? "Max KER (Chop)" : "Min KER (Trend)"}</label>
+                    <input class="field" type="number" step="0.02" id="ed-ker" value="${st.type === "credit_spread" ? st.maxKer : st.minKer}" />
+                  </div>
+                  <div class="form-item"><label>Max YZ-Vol %</label><input class="field" type="number" id="ed-yz" value="${st.maxYzVol}" /></div>
+                </div>
+                ${st.type === "option_buy" ? `
+                  <div class="form-item" style="margin-top:8px;"><label>Option Moneyness (ATM Fallback Active)</label>
+                    <select class="field" id="ed-mon">
+                      ${["ITM2", "ITM1", "ATM"].map((m) => `<option value="${m}" ${st.moneyness === m ? "selected" : ""}>${m}</option>`).join("")}
+                    </select>
+                  </div>` : ""}
+                <div class="btn-row">
+                  <button class="btn grad sm" id="saveEdBtn">Save Parameters</button>
+                  <button class="btn soft sm" id="cancelEdBtn">Cancel</button>
+                </div>
+              ` : `
+                <div class="btn-row">
+                  <button class="btn soft sm" data-edit="${st.id}">Edit Rules & Window</button>
+                </div>
+              `}
+            </div>
+          `).join("")}
+
+          <div class="card">
+            <div class="row-between">
+              <div style="font-weight:800;font-size:0.95rem;">Strategy JSON Backup / Port</div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn soft sm" id="expStratBtn" style="width:auto;">Export</button>
+                <button class="btn soft sm" id="impStratBtn" style="width:auto;">Import</button>
+                <input type="file" id="stratFile" accept=".json" style="display:none;" />
+              </div>
+            </div>
+            <div class="sec-lbl">Live Engine Execution Log</div>
+            <div class="log-box mono">
+              ${engineLogs.length ? engineLogs.map((l) => `<div class="log-line" style="color:${l.level === "bull" ? "var(--bull)" : l.level === "bear" ? "var(--bear)" : l.level === "warn" ? "var(--warn)" : "var(--text-2)"}">[${l.t}] ${esc(l.msg)}</div>`).join("") : "No events yet. Tap 'Scan 1x' or 'Deploy Active Algos'."}
+            </div>
+          </div>
+        `;
+
+        document.getElementById("toggleEngBtn").onclick = toggleEngineLoop;
+        document.getElementById("runOnceBtn").onclick = async () => {
+          haptic();
+          setLoading(true);
+          await runStrategyCycle();
+          setLoading(false);
+          toast("Strategy scan finished");
+          renderStrategiesTab();
+        };
+
+        mainView.querySelectorAll("[data-tog]").forEach((cb) => {
+          cb.onchange = () => {
+            const st = strategies.find((x) => x.id === cb.dataset.tog);
+            if (st) { st.enabled = cb.checked; saveStrategies(); renderStrategiesTab(); }
+          };
+        });
+
+        mainView.querySelectorAll("[data-clr-tr]").forEach((btn) => {
+          btn.onclick = () => {
+            const st = strategies.find((x) => x.id === btn.dataset.clrTr);
+            if (st) { st.activeTrade = null; saveStrategies(); renderStrategiesTab(); }
+          };
+        });
+
+        mainView.querySelectorAll("[data-edit]").forEach((btn) => {
+          btn.onclick = () => { editingStratId = btn.dataset.edit; renderStrategiesTab(); };
+        });
+
+        const saveEd = document.getElementById("saveEdBtn");
+        if (saveEd) {
+          saveEd.onclick = () => {
+            const st = strategies.find((x) => x.id === editingStratId);
+            if (st) {
+              st.lots = Math.max(1, Number(document.getElementById("ed-lots").value) || 1);
+              st.timeframe = document.getElementById("ed-tf").value;
+              st.startIST = document.getElementById("ed-start").value.trim() || "00:00";
+              st.endIST = document.getElementById("ed-end").value.trim() || "23:59";
+              const kerV = Number(document.getElementById("ed-ker").value);
+              if (st.type === "credit_spread") st.maxKer = kerV; else st.minKer = kerV;
+              st.maxYzVol = Number(document.getElementById("ed-yz").value) || 80;
+              const monEl = document.getElementById("ed-mon");
+              if (monEl) st.moneyness = monEl.value;
+              saveStrategies();
+              toast(`${st.name} updated`);
+            }
+            editingStratId = null;
+            renderStrategiesTab();
+          };
+        }
+        const cancelEd = document.getElementById("cancelEdBtn");
+        if (cancelEd) cancelEd.onclick = () => { editingStratId = null; renderStrategiesTab(); };
+
+        document.getElementById("expStratBtn").onclick = () => {
+          const blob = new Blob([JSON.stringify(strategies, null, 2)], { type: "application/json" });
+          const u = URL.createObjectURL(blob);
+          const a = document.createElement("a"); a.href = u; a.download = "deltaquant-strategies.json"; a.click();
+          setTimeout(() => URL.revokeObjectURL(u), 1000);
+          toast("Strategies JSON exported");
+        };
+        const sf = document.getElementById("stratFile");
+        document.getElementById("impStratBtn").onclick = () => sf.click();
+        sf.onchange = async (e) => {
+          const f = e.target.files[0]; if (!f) return;
+          try {
+            const arr = JSON.parse(await f.text());
+            if (!Array.isArray(arr)) throw new Error("Expected JSON array");
+            strategies = arr; saveStrategies(); toast("Imported strategies"); renderStrategiesTab();
+          } catch (err) { toast("Import error: " + err.message); }
+        };
+      }
+
+      // =======================================================================
+      // TAB 3: LIVE 0DTE OPTION CHAIN (ITM2/ITM1/ATM/OTM + 1-TAP EXECUTION)
+      // =======================================================================
+      function renderChainTab(expiryLabel = formatExpiryDDMMYYYY(chainDayOffset)) {
+        const spot = Number(tickers[chainAsset + "USD"]?.mark_price || optionChain[0]?.spot_price || 0);
+        // Group calls & puts by strike
+        const byStrike = new Map();
+        for (const item of optionChain) {
+          const k = Number(item.strike_price);
+          if (!k) continue;
+          if (!byStrike.has(k)) byStrike.set(k, { strike: k, ce: null, pe: null });
+          if (item.contract_type === "call_options") byStrike.get(k).ce = item;
+          else if (item.contract_type === "put_options") byStrike.get(k).pe = item;
+        }
+        let rows = Array.from(byStrike.values()).sort((a, b) => a.strike - b.strike);
+        let atmIdx = 0, minDiff = Infinity;
+        rows.forEach((r, i) => {
+          const d = Math.abs(r.strike - spot);
+          if (d < minDiff) { minDiff = d; atmIdx = i; }
+        });
+        const sliced = rows.slice(Math.max(0, atmIdx - 6), atmIdx + 7);
+        const atmStrike = rows[atmIdx]?.strike;
+
+        mainView.innerHTML = `
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <div style="font-weight:800;font-size:1.04rem;">${chainAsset} 0DTE Option Chain</div>
+                <div class="sub mono">Expiry ${esc(expiryLabel)} (17:30 IST) • Spot $${spot ? fmt(spot, 1) : "—"}</div>
+              </div>
+              <button class="pill" id="chainSyncBtn">${SVG.refresh}<span>Sync</span></button>
+            </div>
+            <div class="seg two">
+              <button class="seg-b ${chainAsset === "BTC" ? "active" : ""}" data-ca="BTC">BTC Options</button>
+              <button class="seg-b ${chainAsset === "ETH" ? "active" : ""}" data-ca="ETH">ETH Options</button>
+            </div>
+            <div class="seg two">
+              <button class="seg-b ${chainDayOffset === 0 ? "active" : ""}" data-cd="0">0DTE (${formatExpiryDDMMYYYY(0)})</button>
+              <button class="seg-b ${chainDayOffset === 1 ? "active" : ""}" data-cd="1">Next (${formatExpiryDDMMYYYY(1)})</button>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn bull sm" id="quickItmCe">Buy ITM1 CE</button>
+              <button class="btn bear sm" id="quickItmPe">Buy ITM1 PE</button>
+              <button class="btn soft sm" id="quickSpread">OTM Put Spread</button>
+            </div>
+
+            ${sliced.length ? `
+              <table class="chain-table mono">
+                <thead>
+                  <tr><th>CE Δ</th><th>CE Mark</th><th>Strike</th><th>PE Mark</th><th>PE Δ</th></tr>
+                </thead>
+                <tbody>
+                  ${sliced.map((r) => `
+                    <tr class="${r.strike === atmStrike ? "atm-row" : ""}">
+                      <td>${r.ce?.greeks?.delta ? Number(r.ce.greeks.delta).toFixed(2) : "—"}</td>
+                      <td class="ce-tap" data-pid="${r.ce?.product_id || ""}" data-sym="${esc(r.ce?.symbol || "")}">
+                        ${r.ce ? "$" + Number(r.ce.mark_price || 0).toFixed(1) : "—"}
+                      </td>
+                      <td class="strike-cell">${r.strike}${r.strike === atmStrike ? " ★" : ""}</td>
+                      <td class="pe-tap" data-pid="${r.pe?.product_id || ""}" data-sym="${esc(r.pe?.symbol || "")}">
+                        ${r.pe ? "$" + Number(r.pe.mark_price || 0).toFixed(1) : "—"}
+                      </td>
+                      <td>${r.pe?.greeks?.delta ? Number(r.pe.greeks.delta).toFixed(2) : "—"}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+              <div class="sub" style="margin-top:8px;">Tap any green CE or red PE mark price to place a 1-lot ${cfg.execMode.toUpperCase()} BUY order.</div>
+            ` : `<div class="empty">Tap Sync to load live Delta India 0DTE option chain.</div>`}
+          </div>
+        `;
+
+        document.getElementById("chainSyncBtn").onclick = () => { haptic(); refreshChainTab(); };
+        mainView.querySelectorAll("[data-ca]").forEach((b) => { b.onclick = () => { chainAsset = b.dataset.ca; refreshChainTab(); }; });
+        mainView.querySelectorAll("[data-cd]").forEach((b) => { b.onclick = () => { chainDayOffset = Number(b.dataset.cd); refreshChainTab(); }; });
+
+        document.getElementById("quickItmCe").onclick = async () => {
+          const leg = pickOptionStrike(optionChain, spot, "call_options", "ITM1");
+          if (!leg) { toast("Load chain first"); return; }
+          try { await executeOrder({ productId: leg.product_id, symbol: leg.symbol, side: "buy", size: 1, tag: "Quick ITM1 CE" }); } catch (e) { toast(e.message); }
+        };
+        document.getElementById("quickItmPe").onclick = async () => {
+          const leg = pickOptionStrike(optionChain, spot, "put_options", "ITM1");
+          if (!leg) { toast("Load chain first"); return; }
+          try { await executeOrder({ productId: leg.product_id, symbol: leg.symbol, side: "buy", size: 1, tag: "Quick ITM1 PE" }); } catch (e) { toast(e.message); }
+        };
+        document.getElementById("quickSpread").onclick = async () => {
+          const sh = pickOptionStrike(optionChain, spot, "put_options", "OTM2");
+          const lg = pickOptionStrike(optionChain, spot, "put_options", "OTM4");
+          if (!sh || !lg || sh.product_id === lg.product_id) { toast("Load chain first"); return; }
+          try {
+            await executeOrder({ productId: lg.product_id, symbol: lg.symbol, side: "buy", size: 1, tag: "Spread Wing" });
+            await executeOrder({ productId: sh.product_id, symbol: sh.symbol, side: "sell", size: 1, tag: "Spread Short" });
+          } catch (e) { toast(e.message); }
+        };
+
+        mainView.querySelectorAll("[data-pid]").forEach((cell) => {
+          cell.onclick = async () => {
+            if (!cell.dataset.pid) return;
+            try { await executeOrder({ productId: cell.dataset.pid, symbol: cell.dataset.sym, side: "buy", size: 1, tag: "Chain Tap Buy" }); }
+            catch (e) { toast(e.message); }
+          };
+        });
+      }
+
+      // =======================================================================
+      // TAB 4: POSITIONS, BALANCES & EMERGENCY FLATTEN KILL-SWITCH
+      // =======================================================================
+      function renderPositionsTab() {
+        const hasKeys = Boolean(cfg.apiKey && cfg.apiSecret);
+        const totalBalUsd = liveBalances.reduce((s, b) => s + Number(b.balance || 0), 0);
+        const availUsd = liveBalances.reduce((s, b) => s + Number(b.available_balance || 0), 0);
+        const totalUpnl = livePositions.reduce((s, p) => s + Number(p.unrealized_pnl || 0), 0);
+
+        mainView.innerHTML = `
+          <div class="card hi">
+            <div class="row-between">
+              <div>
+                <div style="font-weight:800;font-size:1.05rem;">Delta India Account</div>
+                <div class="sub">${cfg.env === "live" ? "Production" : "Testnet"} • ${hasKeys ? "API Linked" : "Keys Not Set"}</div>
+              </div>
+              <button class="pill" id="posSyncBtn">${SVG.refresh}<span>Sync</span></button>
+            </div>
+
+            <div class="m-grid three">
+              <div class="m-box"><label>Balance</label><div class="val mono">$${fmt(totalBalUsd, 2)}</div><div class="hint mono">₹${fmt(totalBalUsd * cfg.usdInr, 0)}</div></div>
+              <div class="m-box"><label>Available</label><div class="val mono">$${fmt(availUsd, 2)}</div><div class="hint">Free Margin</div></div>
+              <div class="m-box"><label>Open uPnL</label><div class="val mono" style="color:${totalUpnl >= 0 ? "var(--bull)" : "var(--bear)"}">${totalUpnl >= 0 ? "+" : ""}$${fmt(totalUpnl, 2)}</div><div class="hint">Live</div></div>
+            </div>
+
+            <button class="btn bear" id="flattenAllBtn">⚠ EMERGENCY FLATTEN ALL & CANCEL ORDERS</button>
+          </div>
+
+          <div class="card">
+            <div class="sec-lbl" style="margin-top:0;">Live Open Positions (${livePositions.length})</div>
+            ${livePositions.length ? livePositions.map((p) => `
+              <div class="list-row">
+                <div>
+                  <strong>${esc(p.product_symbol || "#" + p.product_id)}</strong>
+                  <div class="sub mono">${Number(p.size) > 0 ? "LONG" : "SHORT"} ${Math.abs(Number(p.size))} • Entry $${fmt(p.entry_price, 2)}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="mono" style="font-weight:800;color:${Number(p.unrealized_pnl || 0) >= 0 ? "var(--bull)" : "var(--bear)"}">
+                    ${Number(p.unrealized_pnl || 0) >= 0 ? "+" : ""}$${fmt(p.unrealized_pnl || 0, 2)}
+                  </div>
+                  <button class="btn bear sm" data-close-pid="${p.product_id}" data-close-sym="${esc(p.product_symbol || "")}" data-close-sz="${p.size}" style="margin-top:4px;">Close</button>
+                </div>
+              </div>
+            `).join("") : `<div class="empty">${hasKeys ? "No open live positions." : "Add your Delta Exchange India API keys in System to sync live positions."}</div>`}
+          </div>
+
+          <div class="card">
+            <div class="sec-lbl" style="margin-top:0;">Active Open Orders (${liveOrders.length})</div>
+            ${liveOrders.length ? liveOrders.map((o) => `
+              <div class="list-row">
+                <div>
+                  <strong>${esc(o.side?.toUpperCase())} ${o.size}x ${esc(o.product_symbol || "#" + o.product_id)}</strong>
+                  <div class="sub mono">${esc(o.order_type)} • ${o.limit_price ? "Lmt $" + o.limit_price : o.stop_price ? "Stop $" + o.stop_price : "Mkt"}</div>
+                </div>
+                <button class="btn soft sm" data-can-id="${o.id}" data-can-pid="${o.product_id}" style="width:auto;">Cancel</button>
+              </div>
+            `).join("") : `<div class="empty">No active open orders.</div>`}
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <div class="sec-lbl" style="margin:0;">Paper Mode Trade Blotter (${paperTrades.length})</div>
+              ${paperTrades.length ? `<button class="btn soft sm" id="clrPaperBtn" style="width:auto;">Clear</button>` : ""}
+            </div>
+            ${paperTrades.length ? paperTrades.slice(0, 15).map((pt) => `
+              <div class="list-row">
+                <div><strong>${esc(pt.side.toUpperCase())} ${pt.size}x ${esc(pt.symbol)}</strong><div class="sub">${esc(pt.tag || pt.orderType)}</div></div>
+                <span class="badge warn mono">${esc(pt.time)}</span>
+              </div>
+            `).join("") : `<div class="empty">Paper orders executed in safe simulation appear here.</div>`}
+          </div>
+        `;
+
+        document.getElementById("posSyncBtn").onclick = () => { haptic(); refreshAccountData(); };
+
+        document.getElementById("flattenAllBtn").onclick = async () => {
+          haptic(35);
+          if (engineRunning) toggleEngineLoop();
+          if (cfg.execMode !== "live" || !hasKeys) {
+            strategies.forEach((s) => { s.activeTrade = null; });
+            saveStrategies();
+            toast("Paper engine stopped & states cleared");
+            renderPositionsTab();
+            return;
+          }
+          setLoading(true);
+          try {
+            await deltaSigned("DELETE", "/v2/orders/all", {}, {});
+            await refreshAccountData(true);
+            for (const p of livePositions) {
+              if (Number(p.size) !== 0) {
+                await executeOrder({
+                  productId: p.product_id, symbol: p.product_symbol || String(p.product_id),
+                  side: Number(p.size) > 0 ? "sell" : "buy", size: Math.abs(Number(p.size)),
+                  reduceOnly: true, tag: "EMERGENCY FLATTEN"
+                });
+              }
+            }
+            strategies.forEach((s) => { s.activeTrade = null; });
+            saveStrategies();
+            await refreshAccountData(true);
+            toast("ALL ORDERS CANCELLED & POSITIONS FLATTENED!");
+          } catch (err) {
+            toast("Flatten error: " + err.message);
+          } finally {
+            setLoading(false);
+          }
+        };
+
+        mainView.querySelectorAll("[data-close-pid]").forEach((btn) => {
+          btn.onclick = async () => {
+            const sz = Number(btn.dataset.closeSz);
+            if (!sz) return;
+            try {
+              await executeOrder({
+                productId: btn.dataset.closePid, symbol: btn.dataset.closeSym,
+                side: sz > 0 ? "sell" : "buy", size: Math.abs(sz), reduceOnly: true, tag: "Manual Close"
+              });
+              refreshAccountData();
+            } catch (e) { toast(e.message); }
+          };
+        });
+
+        mainView.querySelectorAll("[data-can-id]").forEach((btn) => {
+          btn.onclick = async () => {
+            try {
+              await deltaSigned("DELETE", "/v2/orders", {}, { id: Number(btn.dataset.canId), product_id: Number(btn.dataset.canPid) });
+              toast("Order cancelled");
+              refreshAccountData();
+            } catch (e) { toast(e.message); }
+          };
+        });
+
+        const clrP = document.getElementById("clrPaperBtn");
+        if (clrP) clrP.onclick = () => { paperTrades = []; savePaperTrades(); renderPositionsTab(); };
+      }
+
+      // =======================================================================
+      // OTA LIVE UPDATER (GitHub Raw + jsDelivr Fallback)
+      // =======================================================================
+      function getOtaBaseUrl() {
+        const saved = (cfg.otaUrl || "").trim();
+        if (saved) return saved.replace(/\/+$/, "");
+        if (BOOT_INFO.defaultRepo && !/^__.*__$/.test(BOOT_INFO.defaultRepo)) {
+          return `https://raw.githubusercontent.com/${BOOT_INFO.defaultRepo}/main`;
+        }
+        return "";
+      }
+      function compareSemver(a, b) {
+        const pa = String(a || "0.0.0").split(".").map(Number);
+        const pb = String(b || "0.0.0").split(".").map(Number);
+        for (let i = 0; i < 3; i++) { const d = (pa[i] || 0) - (pb[i] || 0); if (d !== 0) return d; }
+        return 0;
+      }
+      async function checkOtaUpdate(silent = false) {
+        const base = getOtaBaseUrl();
+        if (!base) { if (!silent) toast("Set OTA repo URL in System"); return null; }
+        if (!silent) setLoading(true);
+        try {
+          const m = base.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)$/);
+          const cands = [base, m ? `https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}` : null].filter(Boolean);
+          let meta = null, used = base;
+          for (const b of cands) {
+            try {
+              const r = await nativeHttpCall("GET", `${b}/version.json?t=${Date.now()}`, { Accept: "application/json" }, "", 8000);
+              if (r.status >= 200 && r.status < 300) { meta = JSON.parse(r.text); used = b; break; }
+            } catch {}
+          }
+          if (!meta || !meta.version) { if (!silent) toast("Could not fetch version.json"); return null; }
+          meta._base = used;
+          latestOtaMeta = meta;
+          if (compareSemver(meta.version, EFFECTIVE_VERSION) > 0) {
+            otaPill.style.display = "inline-flex";
+            otaPill.textContent = `⬇ v${meta.version}`;
+            if (!silent) toast(`Update v${meta.version} available!`);
+          } else {
+            otaPill.style.display = "none";
+            if (!silent) toast(`Latest v${EFFECTIVE_VERSION} installed`);
+          }
+          return meta;
+        } finally { if (!silent) setLoading(false); }
+      }
+      function openOtaDb() {
+        return new Promise((res, rej) => {
+          const req = indexedDB.open("DeltaQuantOTA_DB", 1);
+          req.onupgradeneeded = (e) => { if (!e.target.result.objectStoreNames.contains("bundles")) e.target.result.createObjectStore("bundles", { keyPath: "id" }); };
+          req.onsuccess = () => res(req.result);
+          req.onerror = () => rej(req.error);
+        });
+      }
+      async function installOtaUpdate(progTrack, progFill, statusEl) {
+        const meta = latestOtaMeta || await checkOtaUpdate(false);
+        if (!meta) return;
+        if (progTrack) { progTrack.style.display = "block"; progFill.style.width = "40%"; }
+        if (statusEl) statusEl.textContent = `Downloading v${meta.version}...`;
+        setLoading(true);
+        try {
+          const r = await nativeHttpCall("GET", `${meta._base}/${meta.file || "app.html"}?t=${Date.now()}`, {}, "", 20000);
+          if (r.status < 200 || r.status >= 300 || !r.text.includes("DELTAQUANT_APP_MARKER")) throw new Error("Integrity check failed");
+          const db = await openOtaDb();
+          await new Promise((res, rej) => {
+            const tx = db.transaction("bundles", "readwrite");
+            tx.objectStore("bundles").put({ id: "latest", version: meta.version, html: r.text, savedAt: Date.now() });
+            tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+          });
+          if (progFill) progFill.style.width = "100%";
+          if (statusEl) statusEl.textContent = `Installed v${meta.version}! Reloading...`;
+          toast(`Updated to v${meta.version}!`);
+          setTimeout(() => location.reload(), 600);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = "OTA error: " + err.message;
+          toast("OTA failed: " + err.message);
+        } finally { setLoading(false); }
+      }
+
+      // =======================================================================
+      // TAB 5: SYSTEM (DELTA API KEYS, IP WHITELIST HELPER, RISK, DIAGNOSTICS, OTA)
+      // =======================================================================
+      function renderSystemTab() {
+        const hasNative = hasNativeHttp();
+        mainView.innerHTML = `
+          <div class="card hi">
+            <div class="row-between">
+              <div style="font-weight:800;font-size:1.05rem;">Delta Exchange India API</div>
+              <span class="badge ${cfg.execMode === "live" ? "bear" : "warn"}">${cfg.execMode === "live" ? "LIVE REAL FUNDS" : "PAPER SAFE MODE"}</span>
+            </div>
+            <div class="seg two">
+              <button class="seg-b ${cfg.env === "live" ? "active" : ""}" data-env="live">India Live</button>
+              <button class="seg-b ${cfg.env === "testnet" ? "active" : ""}" data-env="testnet">Demo Testnet</button>
+            </div>
+            <div class="seg two">
+              <button class="seg-b ${cfg.execMode === "paper" ? "active" : ""}" data-exm="paper">Paper Mode (Safe)</button>
+              <button class="seg-b ${cfg.execMode === "live" ? "active" : ""}" data-exm="live">LIVE AUTO (Real)</button>
+            </div>
+
+            <div class="sec-lbl">API Credentials (Stored Locally on Phone Only)</div>
+            <input id="inpApiKey" class="field mono" placeholder="Delta API Key" value="${esc(cfg.apiKey)}" />
+            <input id="inpApiSec" type="password" class="field mono" placeholder="Delta API Secret" value="${esc(cfg.apiSecret)}" />
+
+            <div class="form-grid">
+              <div class="form-item"><label>Max Daily Loss ($)</label><input id="inpMaxLoss" type="number" class="field" value="${cfg.maxDailyLossUsd}" /></div>
+              <div class="form-item"><label>Max Trades / Day</label><input id="inpMaxTr" type="number" class="field" value="${cfg.maxTradesPerDay}" /></div>
+              <div class="form-item"><label>Poll Interval (sec)</label><input id="inpPoll" type="number" min="8" class="field" value="${cfg.pollSec}" /></div>
+              <div class="form-item"><label>USD/INR Rate</label><input id="inpInr" type="number" step="0.5" class="field" value="${cfg.usdInr}" /></div>
+            </div>
+
+            <label class="sw-wrap" style="margin-top:11px;">
+              <input type="checkbox" id="chkWake" ${cfg.keepScreenOn ? "checked" : ""} />
+              <span>Keep Screen Awake while Algo runs</span>
+            </label>
+
+            <button class="btn grad" id="saveDeltaBtn">Save Delta Config</button>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <div style="font-weight:800;font-size:1rem;">Mobile IP Whitelist Helper</div>
+              <button class="pill" id="checkIpBtn">Check My IP</button>
+            </div>
+            <p class="sub" style="margin-top:5px;">Delta Exchange India Trading keys require your current mobile IP to be whitelisted in API Management.</p>
+            <div class="list-row mono" id="ipBox">
+              <span>${detectedIp || "Tap 'Check My IP' to fetch current IPv4"}</span>
+              ${detectedIp ? `<button class="btn soft sm" id="copyIpBtn" style="width:auto;">Copy</button>` : ""}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <div style="font-weight:800;font-size:1rem;">Live Delta API Diagnostics</div>
+              <button class="pill" id="runDiagBtn">Run Test</button>
+            </div>
+            <div class="list-row">
+              <span>Android Native Shell</span>
+              <span style="color:${hasNative ? "var(--bull)" : "var(--warn)"};font-weight:700;">${hasNative ? `Native Bridge OK (Top ${nativeShellInfo?.top ?? "?"}dp)` : "Web Preview"}</span>
+            </div>
+            <div id="diagBox"></div>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <span class="badge grad">OTA Live Updater</span>
+              <span class="badge">v${esc(EFFECTIVE_VERSION)} (${esc(BOOT_INFO.source)})</span>
+            </div>
+            <input id="otaUrlInp" class="field" placeholder="https://raw.githubusercontent.com/user/repo/main" value="${esc(getOtaBaseUrl())}" />
+            <div class="btn-row">
+              <button class="btn grad sm" id="chkOtaBtn">Check & Install OTA</button>
+              <button class="btn soft sm" id="savOtaBtn" style="width:auto;">Save URL</button>
+            </div>
+            <div class="prog-track" id="otaProg"><div class="prog-fill" id="otaFill"></div></div>
+            <div id="otaStatus" class="sub" style="margin-top:6px;"></div>
+          </div>
+        `;
+
+        mainView.querySelectorAll("[data-env]").forEach((b) => {
+          b.onclick = () => { cfg.env = b.dataset.env; saveCfg(); syncModeBadge(); renderSystemTab(); toast(`Switched to ${cfg.env.toUpperCase()}`); };
+        });
+        mainView.querySelectorAll("[data-exm]").forEach((b) => {
+          b.onclick = () => {
+            if (b.dataset.exm === "live") {
+              if (!cfg.apiKey || !cfg.apiSecret) { toast("Save Delta API Key & Secret first"); return; }
+              if (!confirm("Enable LIVE AUTO mode? Real orders will be placed on your Delta Exchange India account.")) return;
+            }
+            cfg.execMode = b.dataset.exm; saveCfg(); syncModeBadge(); renderSystemTab();
+          };
+        });
+
+        document.getElementById("saveDeltaBtn").onclick = () => {
+          cfg.apiKey = document.getElementById("inpApiKey").value.trim();
+          cfg.apiSecret = document.getElementById("inpApiSec").value.trim();
+          cfg.maxDailyLossUsd = Number(document.getElementById("inpMaxLoss").value) || 50;
+          cfg.maxTradesPerDay = Number(document.getElementById("inpMaxTr").value) || 6;
+          cfg.pollSec = Math.max(8, Number(document.getElementById("inpPoll").value) || 15);
+          cfg.usdInr = Number(document.getElementById("inpInr").value) || 86.5;
+          applyKeepScreenOn(document.getElementById("chkWake").checked);
+          saveCfg();
+          toast("Delta configuration saved");
+        };
+
+        document.getElementById("checkIpBtn").onclick = async () => {
+          setLoading(true);
+          try {
+            const r = await nativeHttpCall("GET", "https://api.ipify.org?format=json", { Accept: "application/json" }, "", 7000);
+            detectedIp = JSON.parse(r.text).ip || "";
+            renderSystemTab();
+          } catch (e) { toast("IP check failed: " + e.message); }
+          finally { setLoading(false); }
+        };
+        const cip = document.getElementById("copyIpBtn");
+        if (cip) cip.onclick = () => navigator.clipboard?.writeText(detectedIp).then(() => toast("IP copied for Delta whitelist"));
+
+        document.getElementById("runDiagBtn").onclick = async () => {
+          const box = document.getElementById("diagBox");
+          const tests = [
+            { name: "BTCUSD Live Ticker", fn: () => deltaPublic("/v2/tickers/BTCUSD") },
+            { name: "5m Historical Candles", fn: () => { const e = Math.floor(Date.now() / 1000); return deltaPublic("/v2/history/candles", { symbol: "BTCUSD", resolution: "5m", start: e - 3600, end: e }); } },
+            { name: "0DTE Option Chain", fn: () => fetchOptionChain("BTC", 0) },
+            { name: "Signed Wallet Auth", fn: () => deltaSigned("GET", "/v2/wallet/balances") },
+            { name: "Signed Positions Auth", fn: () => deltaSigned("GET", "/v2/positions/margined") }
+          ];
+          box.innerHTML = tests.map((t, i) => `<div class="list-row" id="dg-${i}"><span>${t.name}</span><span>Testing...</span></div>`).join("");
+          for (let i = 0; i < tests.length; i++) {
+            const t0 = performance.now();
+            const row = document.getElementById(`dg-${i}`);
+            try {
+              await tests[i].fn();
+              row.innerHTML = `<span>${tests[i].name}</span><span style="color:var(--bull);font-weight:800;">● OK (${Math.round(performance.now() - t0)}ms)</span>`;
+            } catch (e) {
+              row.innerHTML = `<span>${tests[i].name}</span><span style="color:var(--bear);font-weight:700;text-align:right;">✕ ${esc(e.message)}</span>`;
+            }
+          }
+        };
+
+        document.getElementById("savOtaBtn").onclick = () => { cfg.otaUrl = document.getElementById("otaUrlInp").value.trim(); saveCfg(); toast("OTA URL saved"); };
+        document.getElementById("chkOtaBtn").onclick = async () => {
+          cfg.otaUrl = document.getElementById("otaUrlInp").value.trim(); saveCfg();
+          const st = document.getElementById("otaStatus");
+          const meta = await checkOtaUpdate(false);
+          if (meta && compareSemver(meta.version, EFFECTIVE_VERSION) > 0) {
+            await installOtaUpdate(document.getElementById("otaProg"), document.getElementById("otaFill"), st);
+          } else if (meta) { st.textContent = `Up to date (v${EFFECTIVE_VERSION}).`; }
+        };
+      }
+
+      // =======================================================================
+      // NAVIGATION WITH LIQUID SLIDER, RIPPLE & HARDWARE BACK SUPPORT
+      // =======================================================================
+      function spawnRipple(btn, cx, cy) {
+        const rect = btn.getBoundingClientRect();
+        const r = document.createElement("span");
+        const sz = Math.max(rect.width, rect.height) * 0.72;
+        r.className = "nav-ripple";
+        r.style.width = `${sz}px`; r.style.height = `${sz}px`;
+        r.style.left = `${cx ? cx - rect.left : rect.width / 2}px`;
+        r.style.top = `${cy ? cy - rect.top : rect.height / 2}px`;
+        btn.appendChild(r);
+        setTimeout(() => r.remove(), 420);
+      }
+
+      function setTab(tab, tapEvent = null) {
+        activeTab = tab;
+        const idx = Math.max(0, TAB_ORDER.indexOf(tab));
+        dockSlider.style.transform = `translate3d(${idx * 100}%, 0, 0)`;
+        document.querySelectorAll(".nav-b").forEach((b) => {
+          const match = b.dataset.tab === tab;
+          b.classList.toggle("active", match);
+          b.classList.remove("pop");
+          if (match) { void b.offsetWidth; b.classList.add("pop"); if (tapEvent) spawnRipple(b, tapEvent.clientX, tapEvent.clientY); }
+        });
+        mainScroller.scrollTop = 0;
+        if (tab === "desk") { renderDeskTab(); refreshDeskData(true); }
+        else if (tab === "strategies") renderStrategiesTab();
+        else if (tab === "chain") { renderChainTab(); if (!optionChain.length) refreshChainTab(); }
+        else if (tab === "positions") { renderPositionsTab(); refreshAccountData(true); }
+        else if (tab === "system") renderSystemTab();
+      }
+
+      document.querySelectorAll(".nav-b").forEach((b) => { b.onclick = (e) => { haptic(10); setTab(b.dataset.tab, e); }; });
+      document.getElementById("brandBtn").onclick = () => { haptic(); setTab("desk"); };
+      modeBadge.onclick = () => { haptic(); setTab("system"); };
+      otaPill.onclick = () => { haptic(); setTab("system"); };
+
+      try {
+        const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (capApp && typeof capApp.addListener === "function") {
+          capApp.addListener("backButton", () => {
+            if (activeTab !== "desk") { setTab("desk"); return; }
+            const now = Date.now();
+            if (now - lastBackPress < 1800) capApp.exitApp();
+            else { lastBackPress = now; toast("Press back again to exit"); }
+          });
+        }
+      } catch {}
+
+      // --- Boot Init ---
+      syncNativeInsets();
+      setTimeout(syncNativeInsets, 320);
+      applyTheme(localStorage.getItem("dq_theme") || "dark");
+      applyKeepScreenOn(cfg.keepScreenOn);
+      syncModeBadge();
+      renderDeskTab();
+      refreshDeskData();
+      setTimeout(() => checkOtaUpdate(true), 2200);
+
+      const rb = localStorage.getItem("dq_ota_rollback_notice");
+      if (rb) { localStorage.removeItem("dq_ota_rollback_notice"); toast(rb); }
+    })();
+  </script>
+</body>
+</html>

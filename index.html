@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <link rel="icon" type="image/png" href="./icon-512.png" />
+  <link rel="preconnect" href="https://api.india.delta.exchange" crossorigin />
+  <title>DeltaQuant Pro • Booting...</title>
+  <style id="bootStyle">
+    :root { color-scheme: dark light; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: #050810; color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Roboto, sans-serif;
+      display: grid; place-items: center;
+    }
+    .boot { text-align: center; padding: 28px; }
+    .boot-logo {
+      width: 74px; height: 74px; margin: 0 auto 16px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #10b981 0%, #0ea5e9 55%, #3b82f6 100%);
+      display: grid; place-items: center;
+      box-shadow: 0 18px 36px -10px rgba(16, 185, 129, 0.55), inset 0 1px 1px rgba(255,255,255,0.45);
+      animation: bp 1.3s ease-in-out infinite;
+    }
+    .boot-logo span { font-size: 2.1rem; font-weight: 900; color: #fff; line-height: 1; }
+    @keyframes bp { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .boot h1 { font-size: 1.2rem; margin: 0 0 6px; letter-spacing: -0.02em; font-weight: 800; }
+    .boot p { font-size: 0.82rem; opacity: 0.68; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="boot" id="bootScreen">
+    <div class="boot-logo"><span>Δ</span></div>
+    <h1>DeltaQuant Pro</h1>
+    <p id="bootStatus">Starting quant engine...</p>
+  </div>
+  <script>
+    (async function () {
+      const APK_VERSION = "1.0.0";
+      const DEFAULT_GH_REPO = "__GITHUB_REPO__";
+      window.__DQ_BOOT__ = {
+        apkVersion: APK_VERSION,
+        defaultRepo: DEFAULT_GH_REPO,
+        source: "bundled",
+        activeVersion: APK_VERSION
+      };
+
+      const statusEl = document.getElementById("bootStatus");
+
+      function compareSemver(a, b) {
+        const pa = String(a || "0.0.0").split(".").map(Number);
+        const pb = String(b || "0.0.0").split(".").map(Number);
+        for (let i = 0; i < 3; i++) {
+          const d = (pa[i] || 0) - (pb[i] || 0);
+          if (d !== 0) return d;
+        }
+        return 0;
+      }
+
+      function openOtaDb() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open("DeltaQuantOTA_DB", 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains("bundles")) {
+              db.createObjectStore("bundles", { keyPath: "id" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function readOtaBundle() {
+        try {
+          const db = await openOtaDb();
+          return await new Promise((resolve) => {
+            const tx = db.transaction("bundles", "readonly");
+            const req = tx.objectStore("bundles").get("latest");
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+        } catch { return null; }
+      }
+
+      async function clearOtaBundle() {
+        try {
+          const db = await openOtaDb();
+          await new Promise((resolve) => {
+            const tx = db.transaction("bundles", "readwrite");
+            tx.objectStore("bundles").delete("latest");
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } catch {}
+      }
+
+      async function fetchLocalApp() {
+        try {
+          const res = await fetch("./app.html", { cache: "no-store" });
+          if (res.ok) return await res.text();
+        } catch {}
+        return await new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("GET", "./app.html", true);
+          xhr.onload = () => {
+            if ((xhr.status >= 200 && xhr.status < 300) || (xhr.status === 0 && xhr.responseText)) {
+              resolve(xhr.responseText);
+            } else {
+              reject(new Error("Local app.html failed: HTTP " + xhr.status));
+            }
+          };
+          xhr.onerror = () => reject(new Error("Local XHR failed"));
+          xhr.send();
+        });
+      }
+
+      function mountAppSafely(html) {
+        const parsed = new DOMParser().parseFromString(html, "text/html");
+        if (parsed.title) document.title = parsed.title;
+        const bootStyle = document.getElementById("bootStyle");
+        if (bootStyle) bootStyle.remove();
+        document.head.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+        parsed.head.querySelectorAll('style, meta[name="theme-color"]').forEach((node) => {
+          document.head.appendChild(document.importNode(node, true));
+        });
+        const scripts = [];
+        parsed.body.querySelectorAll("script").forEach((sc) => {
+          scripts.push(sc.textContent || "");
+          sc.remove();
+        });
+        document.body.innerHTML = "";
+        Array.from(parsed.body.childNodes).forEach((node) => {
+          document.body.appendChild(document.importNode(node, true));
+        });
+        for (const code of scripts) {
+          const el = document.createElement("script");
+          el.textContent = code;
+          document.body.appendChild(el);
+        }
+      }
+
+      if (localStorage.getItem("dq_ota_boot_guard") === "pending") {
+        statusEl.textContent = "Recovering safe version...";
+        await clearOtaBundle();
+        localStorage.removeItem("dq_ota_boot_guard");
+        localStorage.setItem("dq_ota_rollback_notice", "Recovered from a faulty OTA bundle.");
+      }
+
+      const ota = await readOtaBundle();
+      if (ota && ota.html && ota.html.includes("DELTAQUANT_APP_MARKER") && compareSemver(ota.version, APK_VERSION) > 0) {
+        statusEl.textContent = "Loading OTA v" + ota.version + "...";
+        window.__DQ_BOOT__.source = "ota";
+        window.__DQ_BOOT__.activeVersion = ota.version;
+        localStorage.setItem("dq_ota_boot_guard", "pending");
+        mountAppSafely(ota.html);
+        return;
+      }
+
+      try {
+        statusEl.textContent = "Loading v" + APK_VERSION + "...";
+        const localHtml = await fetchLocalApp();
+        mountAppSafely(localHtml);
+      } catch (err) {
+        statusEl.textContent = "Boot error: " + err.message;
+      }
+    })();
+  </script>
+</body>
+</html>
