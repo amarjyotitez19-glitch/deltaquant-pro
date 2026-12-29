@@ -1,15 +1,19 @@
-# DeltaQuant Pro v1.0.0 — Direct Delta Exchange India Crypto Algo APK
+# DeltaQuant Pro v2.0.0 — 24/7 Cloud Quant Server + Android Direct API Remote
 
-Built through GitHub Actions (Capacitor 6 + `setup-android.py`) with OTA update support, native exact-body HMAC-SHA256 HTTP bridge, custom adaptive launcher icon, and true edge-to-edge transparent system bars.
+Runs 24/7 on your own VPS (even when your phone is off or mobile data is disconnected) and executes either **directly on Delta Exchange India v2 API** OR **through Tradetron (API OAuth Signal Bridge)** — controlled remotely from your Android APK.
 
-## Quick Setup on GitHub (Mobile-Friendly)
-1. Create a new GitHub repo (e.g., `deltaquant-pro`).
-2. Add `.github/workflows/build-apk.yml` (tiny 36-line workflow).
-3. Upload `setup-android.py`, `index.html`, `app.html`, `version.json`, and `icon-512.png` to the repo root.
-4. Open **Actions** tab → wait ~3 minutes → download `DeltaQuant-Pro-APK` and install `app-debug.apk`.
+## 1. Deploy the 24/7 Cloud Server (Ubuntu VPS / Oracle Free Tier / DigitalOcean)
+```bash
+git clone https://github.com/YOUR_USER/YOUR_REPO.git
+cd YOUR_REPO/server
+chmod +x install_vps.sh
+./install_vps.sh
+```
+This installs FastAPI + Uvicorn as a 24/7 `systemd` service (`deltaquant.service`), opens port `8000`, and prints:
+- **Server URL** (`http://<STATIC_IP>:8000`)
+- **Admin Token** (`dq_...`)
+- **Static IPv4** (whitelist once in Delta Exchange India API Management)
 
-## Connecting Delta Exchange India
-1. Open the app → **System** tab → tap **Check My IP** and copy your IPv4 address.
-2. On Delta Exchange India → **API Management** → create/edit an API key with `Read Data` + `Trading` permissions and whitelist your IP.
-3. Paste your API Key & Secret in **System** → tap **Run Test** under Live Delta API Diagnostics to verify green `OK` across all 5 endpoints.
-4. Keep **Paper Mode (Safe)** ON while validating live signals; switch to **LIVE AUTO** only when ready for real orders.
+## 2. Build / OTA Update the Android APK on GitHub
+- **Fresh APK**: Upload all files from `deltaquant-pro-v2.0-cloud.zip` (plus `.github/workflows/build-apk.yml`) to GitHub and download `DeltaQuant-Pro-APK` from **Actions**.
+- **Already on v1.0.0 APK**: Upload just `app.html` and `version.json` to your GitHub `main` branch and tap **⬇ OTA** inside the app!

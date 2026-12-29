@@ -77,13 +77,13 @@ def init_capacitor():
 
 
 def bump_gradle_version():
-    ver_name = "1.0.0"
+    ver_name = "2.0.0"
     if os.path.exists("version.json"):
         try:
             ver_name = json.load(open("version.json", encoding="utf-8")).get("version", ver_name)
         except Exception:
             pass
-    ver_code = 100 + int(os.environ.get("RUN_NUM", "1"))
+    ver_code = 200 + int(os.environ.get("RUN_NUM", "1"))
     gradle_path = "android/app/build.gradle"
     with open(gradle_path, "r", encoding="utf-8") as f:
         txt = f.read()
